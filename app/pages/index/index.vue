@@ -1,10 +1,9 @@
 <template>
   <v-container
     fluid
-    fill-height 
-    class="landing-bg">
-    <no-ssr>
+    class="landing-bg fill-height">
+    <client-only>
     <global-login />
-    </no-ssr>
+    </client-only>
   </v-container>
 </template>

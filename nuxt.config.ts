@@ -7,6 +7,38 @@ export default defineNuxtConfig({
     compatibilityVersion: 4
   },
 
+  head: {
+    title: 'infosoft',
+    meta: [
+      { charset: 'utf-8' },
+      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+      { hid: 'description',
+        name: 'description',
+        content: 'We are a multi-awarded software company based in Davao, specializing in software and staff augmentation services. For 9 years, we’ve created positive experiences and quality products for local and international clients. We serve local governments and private organizations with meticulous attention to detail and reasonable pricing. PhilGEPS registered, we have an established government portfolio.' },
+      { property: "og:site_name", content: "infosoft" },
+      { hid: "og:type", property: "og:type", content: "website" },
+      {
+        hid: "og:url",
+        property: "og:url",
+        content: "https://infosoft.com",
+      },
+      {
+        hid: "og:title",
+        property: "og:title",
+        content: "infosoft",
+      },
+      {
+        hid: "og:description",
+        property: "og:description",
+        content:
+          "The infosoft is a specially designed web-based application designed to assist the province of Camiguin's local government unit in streamlining and expediting the processes involved in providing aid to the public.",
+      },
+    ],
+    link: [
+      { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }
+    ]
+  },
+
   ssr: false,
   components: {
     global: true,
@@ -29,15 +61,15 @@ export default defineNuxtConfig({
     },
   },
   plugins: [
-    '~/plugins/lodash.js',
   ],
 
-  css: [],
+  css: [
+    '~/assets/style/app.styl'
+  ],
   modules: [
     '@nuxt/fonts',
     'vuetify-nuxt-module',
-    '@nuxt/eslint',
-    'nuxt-lodash'],
+    '@nuxt/eslint'],
    $production: {
     routeRules: {
       '/**': { isr: true }
@@ -52,26 +84,26 @@ export default defineNuxtConfig({
     }
   },
 
-  vuetify: {
-    moduleOptions: {
-      // check https://nuxt.vuetifyjs.com/guide/server-side-rendering.html
-      ssrClientHints: {
-        reloadOnFirstRequest: false,
-        viewportSize: true,
-        prefersColorScheme: false,
+  // vuetify: {
+  //   moduleOptions: {
+  //     // check https://nuxt.vuetifyjs.com/guide/server-side-rendering.html
+  //     ssrClientHints: {
+  //       reloadOnFirstRequest: false,
+  //       viewportSize: true,
+  //       prefersColorScheme: false,
 
-        prefersColorSchemeOptions: {
-          useBrowserThemeOnly: false,
-        },
-      },
+  //       prefersColorSchemeOptions: {
+  //         useBrowserThemeOnly: false,
+  //       },
+  //     },
 
-      // /* If customizing sass global variables ($utilities, $reset, $color-pack, $body-font-family, etc) */
-      // disableVuetifyStyles: true,
-      styles: {
-        configFile: 'assets/settings.scss',
-      },
-    },
-  },
+  //     // /* If customizing sass global variables ($utilities, $reset, $color-pack, $body-font-family, etc) */
+  //     // disableVuetifyStyles: true,
+  //     styles: {
+  //       configFile: 'assets/settings.scss',
+  //     },
+  //   },
+  // },
   runtimeConfig: {
     // The private keys which are only available within server-side
     apiSecret: '123',

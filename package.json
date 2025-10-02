@@ -17,8 +17,7 @@
     "@nuxt/eslint": "^1.9.0",
     "eslint": "^9.33.0",
     "nuxt": "^3.18.1",
-    "vue": "latest",
-    "vuetify": "^3.9.1"
+    "vue": "latest"
   },
   "devDependencies": {
     "@mdi/font": "^7.4.47",
