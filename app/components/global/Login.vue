@@ -1,8 +1,8 @@
 <template>
-<v-row justify="center" align="center">
+<v-row justify="center" align-items="center">
   <v-col xs="12" sm="8" md="5" lg="4">
     <v-card class="elevation-12 px-2 pt-10">
-      <v-row no-gutters justify="center" align="center">
+      <v-row no-gutters justify="center" align-items="center">
         <v-col cols="12" class="my-5 break-word primary-text-color text-center">
        
           <img src="~/assets/images/infosoft.png" />
@@ -48,7 +48,7 @@
         </NuxtLink>
         <v-spacer></v-spacer>
 
-        <NuxtLink to="/forgotpassword" class="mr-2">
+        <NuxtLink to="/forgotpassword" class="mr-2" @click="goToForgotPass">
           Forgot password
         </NuxtLink>
       </v-card-actions>
@@ -72,7 +72,6 @@
 </v-row>
 </template>
 
-
 <script setup>
   import { ref, reactive } from 'vue'
   import { onMounted } from 'vue'
@@ -87,5 +86,9 @@
 
   function login () {
     console.log("login!!")
+  }
+
+  function goToForgotPass () {
+    console.log("goToForgotPass!!")
   }
 </script>
