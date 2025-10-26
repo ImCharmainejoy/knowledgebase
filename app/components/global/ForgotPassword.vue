@@ -1,34 +1,35 @@
 <template>
-<v-container fluid class="fill-height">
-  <v-btn
-    fixed
-    top
-    left
-    dark
-    text
-    style="z-index: 999;"
-    class="global-text-color" 
-    @click="backHome">
-    <v-icon medium class="global-text-color">chevron_left</v-icon>
-    Back
-  </v-btn>
-  <v-row justify="center" align-items="center">
-    <v-col xs="12" md="8">
-      <v-card class="px-5 elevation-12 global-card-border" flat>
+<v-row justify="center" align-items="center">
+  <v-col cols="12">
+    <v-btn
+      fixed
+      top
+      left
+      dark
+      variant="text"
+      class="global-text-color stack-highest mt-2" 
+      @click="backHome">
+      <v-icon medium class="global-text-color">mdi-chevron-left</v-icon>
+      Back
+    </v-btn>
+  </v-col>
+  <v-col xs="12" md="8">
+    <v-container fluid class="fill-height">
+      <v-card class="px-5 elevation-12 global-card-border pt-2">
         <v-card-title>Forgot your Password?</v-card-title>
         <v-card-text class="mb-12 text-justify" :class="titleClass">Please enter you email address in the field below, once sent you will receive an email with the
           reset password instructions.</v-card-text>
         <v-row justify="center" align-items="center" class="mb-12">
-          <v-col xs12 md8>
+          <v-col xs="12" md="8">
             <v-text-field
-              outlined
+              variant="outlined"
               autocomplete="off"
               placeholder="Enter your email here"
               v-model="email"
               background-color="white"
               color="#223345"
               class="mx-2"
-              prepend-inner-icon="email"
+              prepend-inner-icon="mdi-email"
               @keyup.enter="submit()"
               :error-messages="errors['email']"
             />
@@ -45,9 +46,9 @@
           </v-col>
         </v-row>
       </v-card>
-    </v-col>
-  </v-row>
-  </v-container>
+    </v-container>
+  </v-col>
+</v-row>
 </template>
 
 <script setup>

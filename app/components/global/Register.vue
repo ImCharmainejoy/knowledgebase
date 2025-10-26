@@ -1,38 +1,37 @@
 <template>
   <client-only>
-    <v-layout wrap class="mb-5">
-      <v-flex xs12 md11>
-        <v-container fluid fill-height>
+    <v-row class="mb-5">
+      <v-col xs="12" md="11">
+        <v-container fluid class="fill-height">
           <v-btn
             fixed
             top
             left
             dark
-            text
-            style="z-index: 999;"
-            class="global-text-color" 
+            variant="text"
+            class="global-text-color stack-highest" 
             @click="backHome">
-            <v-icon medium class="global-text-color">chevron_left</v-icon>
+            <v-icon medium class="global-text-color">mdi-chevron-left</v-icon>
             Back
           </v-btn>
-          <v-layout wrap justify-center align-center>
-            <v-flex xs12 md11>
-              <v-layout wrap justify-center align-center class="mb-12">
-                <v-flex xs12>
+          <v-row justify="center" align-items="center">
+            <v-col xs="12" md="11">
+              <v-row justify="center" align-items="center" class="mb-12">
+                <v-col cols="12">
                   <v-card-title>Register an Account</v-card-title>
-                </v-flex>
-                <v-flex xs12>
-                  <v-layout wrap>
-                    <v-flex xs12>
-                      <v-layout wrap>
-                        <v-flex xs12>
+                </v-col>
+                <v-col cols="12">
+                  <v-row>
+                    <v-col cols="12">
+                      <v-row>
+                        <v-col cols="12">
                           <small>Basic Information</small>
-                          <v-layout wrap>
-                            <v-flex xs12 md3>
+                          <v-row>
+                            <v-col xs="12" md="3">
                               <small>First Name<span class="pl-1 red--text title">*</span></small>
                               <v-text-field
                                 v-model="form.first_name"
-                                solo
+                                variant="outlined"
                                 flat
                                 dense
                                 placeholder="First Name"
@@ -41,12 +40,12 @@
                                 class="mx-2"
                                 :error-messages="errors['first_name']"
                               ></v-text-field>
-                            </v-flex>
-                            <v-flex xs12 md3>
+                            </v-col>
+                            <v-col xs="12" md="3">
                               <small>Middle Name<span class="pl-1 title"></span></small>
                               <v-text-field
                                 v-model="form.middle_name"
-                                solo
+                                variant="outlined"
                                 flat
                                 dense
                                 placeholder="Middle Name"
@@ -55,12 +54,12 @@
                                 class="mx-2"
                                 :error-messages="errors['middle_name']"
                               ></v-text-field>
-                            </v-flex>
-                            <v-flex xs12 md3>
+                            </v-col>
+                            <v-col xs="12" md="3">
                               <small>Last Name<span class="pl-1 red--text title">*</span></small>
                               <v-text-field
                                 v-model="form.last_name"
-                                solo
+                                variant="outlined"
                                 flat
                                 dense
                                 placeholder="Last Name"
@@ -69,13 +68,13 @@
                                 class="mx-2"
                                 :error-messages="errors['last_name']"
                               ></v-text-field>
-                            </v-flex>
-                            <v-flex xs12 md3>
+                            </v-col>
+                            <v-col xs="12" md="3">
                               <small>Suffix<span class="pl-1 title"></span></small>
                               <v-autocomplete
                                 v-model="form.suffix"
                                 :items="suffixes"
-                                solo
+                                variant="outlined"
                                 flat
                                 dense
                                 background-color="#F0F2F7"
@@ -86,25 +85,25 @@
                                 required
                                 :error-messages="errors['suffix']">
                               </v-autocomplete>
-                            </v-flex>
-                            <v-flex xs12 md6>
+                            </v-col>
+                            <v-col xs="12" md6>
                               <small>Contact No. (Please make sure to use your active contact number for application tracking purposes.)<span class="pl-1 red--text title">*</span></small>
                               <v-text-field
                                 v-model="form.contact"
-                                solo
+                                variant="outlined"
                                 flat
                                 dense
                                 placeholder="Contact No."
                                 background-color="#F0F2F7"
                                 color="#223345"
-                                v-mask="'###-###-####'"
+                                v-maska="'###-###-####'"
                                 :masked="true"
                                 prefix="+63"
                                 class="mx-2"
                                 :error-messages="errors['contact']"
                               ></v-text-field>
-                            </v-flex>
-                            <v-flex xs12 md3>
+                            </v-col>
+                            <v-col xs="12" md="3">
                               <small>Gender<span class="pl-1 red--text title">*</span></small>
                               <v-radio-group
                                 v-model="form.gender"
@@ -121,27 +120,27 @@
                                   value="Female"
                                 ></v-radio>
                               </v-radio-group>
-                            </v-flex>
-                            <v-flex xs12 md3>
+                            </v-col>
+                            <v-col xs="12" md="3">
                               <small>PSN (PhilSys Number)<span class="pl-1 title"></span></small>
                               <v-text-field
                                 v-model="form.psn"
-                                solo
+                                variant="outlined"
                                 flat
                                 dense
-                                v-mask="'####-####-####-####'"
+                                v-maska="'####-####-####-####'"
                                 placeholder="####-####-####-####"
                                 background-color="#F0F2F7"
                                 color="#223345"
                                 class="mx-2"
                               ></v-text-field>
-                            </v-flex>
-                          </v-layout>
-                        </v-flex>
-                        <v-flex xs12>
+                            </v-col>
+                          </v-row>
+                        </v-col>
+                        <v-col cols="12">
                           <small class="subtitle-1 font-weight-medium">Address Information</small>
-                          <v-layout wrap>
-                            <v-flex xs12>
+                          <v-row>
+                            <v-col cols="12">
                               <small class="ml-3">Status of Residence in Davao City
                                 <span class="pl-1 red--text">*</span><span class="pl-1 red--text title">*</span></small>
                               <v-radio-group
@@ -151,12 +150,12 @@
                                 <v-radio label="Resident" :value="1"></v-radio>
                                 <v-radio label="Non-Resident" :value="0"></v-radio>
                               </v-radio-group>
-                            </v-flex>
-                            <v-flex xs12>
+                            </v-col>
+                            <v-col cols="12">
                               <small>Owner’s Address (No.,Street)<span class="pl-1 red--text title">*</span></small>
                               <v-text-field
                                 v-model="form.complete_address"
-                                solo
+                                variant="outlined"
                                 flat
                                 dense
                                 placeholder="Complete Address"
@@ -165,13 +164,13 @@
                                 class="mx-2"
                                 :error-messages="errors['complete_address']"
                               ></v-text-field>
-                            </v-flex>
-                            <v-flex xs12 md4>
+                            </v-col>
+                            <v-col xs="12" md="4">
                               <small>Country<span class="pl-1 red--text title">*</span></small>
                               <v-autocomplete
                                 v-model="form.country"
                                 :items="country"
-                                solo
+                                variant="outlined"
                                 flat
                                 dense
                                 :disabled="form.is_resident === 1"
@@ -185,13 +184,13 @@
                                 required
                                 :error-messages="errors['country']">
                               </v-autocomplete>
-                            </v-flex>
-                            <v-flex xs12 md4>
+                            </v-col>
+                            <v-col xs="12" md="4">
                               <small>Province<span class="pl-1 red--text title">*</span></small>
                               <v-autocomplete
                                 v-model="form.province"
                                 :items="provinces"
-                                solo
+                                variant="outlined"
                                 flat
                                 dense
                                 :disabled="form.is_resident === 1 || form.country !== 'PHILIPPINES'"
@@ -199,20 +198,20 @@
                                 color="#223345"
                                 placeholder="Select Province"
                                 return-string
-                                item-text="province"
+                                item-title="province"
                                 item-value="province"
                                 class="mx-2"
                                 required
                                 :error-messages="errors['province']">
                               </v-autocomplete>
-                            </v-flex>
-                            <v-flex xs12 md4>
+                            </v-col>
+                            <v-col xs="12" md="4">
                               <small>City<span class="pl-1 red--text title">*</span></small>
                               <v-autocomplete
                                 v-if="form.is_resident === 0"
                                 v-model="form.city"
                                 :items="cities"
-                                solo
+                                variant="outlined"
                                 flat
                                 dense
                                 return-string
@@ -228,7 +227,7 @@
                               </v-autocomplete>
                               <v-text-field
                                 v-model="form.city"
-                                solo
+                                variant="outlined"
                                 flat
                                 dense
                                 v-if="form.is_resident === 1"
@@ -239,33 +238,33 @@
                                 class="mx-2"
                                 :error-messages="errors['city']"
                               ></v-text-field>
-                            </v-flex>
-                            <v-flex xs12 md4
+                            </v-col>
+                            <v-col xs="12" md="4"
                               v-if="form.is_resident === 1">
                               <small>District<span class="pl-1 red--text title">*</span></small>
                               <v-autocomplete
                                 v-model="form.district_id"
                                 :items="districtItems"
-                                solo
+                                variant="outlined"
                                 flat
                                 dense
                                 return-object
                                 background-color="#F0F2F7"
                                 color="#223345"
                                 placeholder="Select District"
-                                item-text="name"
+                                item-title="name"
                                 item-value="name"
                                 class="mx-2"
                                 :error-messages="errors['district']"
                               >
                               </v-autocomplete>
-                            </v-flex>
-                            <v-flex xs12 md4>
+                            </v-col>
+                            <v-col xs="12" md="4">
                               <small>Barangay<span class="pl-1 red--text title">*</span></small>
                               <v-autocomplete
                                 v-model="form.barangay"
                                 :items="barangays"
-                                solo
+                                variant="outlined"
                                 flat
                                 dense
                                 :disabled="form.country !== 'PHILIPPINES'"
@@ -279,12 +278,12 @@
                                 :error-messages="errors['barangay']"
                               >
                               </v-autocomplete>
-                            </v-flex>
-                            <v-flex xs12 md4>
+                            </v-col>
+                            <v-col xs="12" md="4">
                               <small>Zip Code<span class="pl-1 red--text title">*</span></small>
                               <v-text-field
                                 v-model="form.zipcode"
-                                solo
+                                variant="outlined"
                                 flat
                                 dense
                                 background-color="#F0F2F7"
@@ -292,18 +291,18 @@
                                 class="mx-2"
                                 :error-messages="errors['zipcode']"
                               ></v-text-field>
-                            </v-flex>
-                          </v-layout>
-                        </v-flex>
-                      </v-layout>
-                    </v-flex>
-                    <v-flex xs12>
+                            </v-col>
+                          </v-row>
+                        </v-col>
+                      </v-row>
+                    </v-col>
+                    <!-- <v-col cols="12">
                       <small class="subtitle-1 font-weight-bold">Account Information</small>
-                      <v-layout wrap>
-                        <v-flex xs12 md6>
+                      <v-row>
+                        <v-col xs="12" md6>
                           <small>Email Address<span class="pl-1 red--text title">*</span></small>
                           <v-text-field
-                            solo
+                            variant="outlined"
                             flat
                             dense
                             autocomplete="off"
@@ -315,12 +314,12 @@
                             @keyup.enter="submit()"
                             :error-messages="errors['email']"
                           />
-                        </v-flex>
-                      </v-layout>
-                    </v-flex>
-                    <v-flex xs12>
-                      <v-layout wrap>
-                        <v-flex xs12>
+                        </v-col>
+                      </v-row>
+                    </v-col>
+                    <v-col cols="12">
+                      <v-row>
+                        <v-col cols="12">
                           <shared-password-info-card
                             :twelve_char="twelve_char"
                             :contains_number="contains_number"
@@ -328,11 +327,11 @@
                             :contains_lowercase="contains_lowercase"
                             :contains_special_char="contains_special_char"
                           />
-                        </v-flex>
-                        <v-flex xs12 md6>
+                        </v-col>
+                        <v-col xs="12" md6>
                           <small>Password<span class="pl-1 red--text title">*</span></small>
                           <v-text-field
-                            solo
+                            variant="outlined"
                             flat
                             dense
                             background-color="#F0F2F7"
@@ -350,11 +349,11 @@
                             @input="checkPassword(password)"
                             :color="score(password).color"
                           />
-                        </v-flex>
-                        <v-flex xs12 md6>
+                        </v-col>
+                        <v-col xs="12" md6>
                           <small>Confirm Password<span class="pl-1 red--text title">*</span></small>
                           <v-text-field
-                            solo
+                            variant="outlined"
                             flat
                             dense
                             background-color="#F0F2F7"
@@ -371,10 +370,10 @@
                             :rules="[rules.required, rules.min, rules.strength]"
                             :color="score(confirm_password).color"
                           />
-                        </v-flex>
-                      </v-layout>
-                    </v-flex>
-                  </v-layout>
+                        </v-col>
+                      </v-row>
+                    </v-col> -->
+                  </v-row>
                   <v-card-actions>
                     <v-spacer />
                     <v-btn
@@ -383,29 +382,29 @@
                       :disabled="loading"
                       :loading="loading"
                       @click="submit()"
-                      class="mb-2 px-5 global-bg-color white--text"
+                      class="mb-2 px-5 global-bg-color text-white"
                     >Submit
                     </v-btn>
                   </v-card-actions>
-                </v-flex>
-              </v-layout>
-            </v-flex>
-          </v-layout>
+                </v-col>
+              </v-row>
+            </v-col>
+          </v-row>
         </v-container>
-      </v-flex>
+      </v-col>
 
-      <shared-footer />
-    </v-layout>
+      <!-- <shared-footer /> -->
+    </v-row>
   </client-only>
 </template>
-<script>
+<!-- <script>
   import Global from '~/plugins/mixins/global'
   // import { mapMutations, mapActions, mapGetters } from 'vuex'
   import Country from '~/plugins/mixins/address/country'
   import ProvincesConstants from '~/plugins/mixins/address/provinces'
   import BarangaysConstants from '~/plugins/mixins/address/barangays'
   import constants from '~/plugins/mixins/constants/user'
-  import { isUndefined, isEmpty, findIndex } from 'lodash'
+  import { findIndex } from 'lodash'
   import security from '~/plugins/mixins/security'
   // import zxcvbn from 'zxcvbn'
   export default {
@@ -444,10 +443,11 @@
         province: '',
         city: '',
         district_id: ''
-      }
+      },
+      user: {}
     }),
     computed: {
-      ...mapGetters('events', ['user']),
+      // ...mapGetters('events', ['user']),
       titleClass () {
         if (this.$vuetify.breakpoint.lgAndUp) {
           return 'subtitle-1 ml-5'
@@ -485,7 +485,7 @@
       }
     },
     methods: {
-      ...mapActions('events', ['POST_API']),
+      // ...mapActions('events', ['POST_API']),
       checkResidency () {
         let dataToSet = this.form.is_resident === 1 ? this.residentData : this.nonResidentData
         for (const key in dataToSet) {
@@ -499,45 +499,16 @@
         this.dialog = false
         this.goTo('index')
       },
-      submit () {
-        this.loading = true
-        const inputs = new FormData()
-        for (const [key, value] of Object.entries(this.form)) {
-          inputs.append(key, String(value))
-        }
-        inputs.append('file_upload', this.form.file_upload)
-        this.$set(inputs, 'api', 'register')
-        this.$set(inputs, 'zipcode', '8000')
-        this.$set(inputs, 'password', this.password)
-        this.$set(inputs, 'confirm_password', this.confirm_password)
-        this.POST_API(inputs).then(res => {
-          this.errors = {}
-          let userId = res?.data?.user?.id || null
-          this.verify({ api: `verify/${userId}` })
-        }).catch(err => {
-          this.loading = false
-          if (err) {
-            let errorData = err?.response?.data?.error || {}
-            if (errorData) {
-              this.errors = errorData
-            }
-            let errorsData = err?.response?.data?.errors || {}
-            if (errorsData) {
-              this.errors = errorsData
-            }
-          }
-        })
-      },
       verify (payload) {
-        this.POST_API(payload).then(res => {
-          this.goTo('index-validate')
-        }).catch(err => {
-          if (err) {
-            console.log(err)
-          }
-        }).finally(() => {
-          this.loading = false
-        })
+        // this.POST_API(payload).then(res => {
+        //   this.goTo('index-validate')
+        // }).catch(err => {
+        //   if (err) {
+        //     console.log(err)
+        //   }
+        // }).finally(() => {
+        //   this.loading = false
+        // })
       },
       backHome () {
         this.goTo('/')
@@ -578,6 +549,99 @@
       next(vm => {
         // vm.validateDialog()
       })
+    }
+  }
+</script> -->
+<script setup>
+import {ref, reactive, watch } from 'vue'
+const router = useRouter()
+
+function backHome () {
+  router.push("/")
+}
+const loading = ref(false)
+
+function submit () {
+  // router.push("/")
+  // loading.value = true
+}
+
+const form = reactive({
+  is_resident: 1,
+  city: 'Davao City'
+})
+const errors = reactive({})
+const suffixes = [
+  'Sr.',
+  'Jr.',
+  'I',
+  'II',
+  'III',
+  'IV',
+  'V',
+  'VI',
+  'VII',
+  'VIII',
+  'IX',
+  'X',
+  'XI',
+  'XII']
+  const country = ['PHILIPPINES', 'AFGHANISTAN']
+  const provinces = [{
+    province: 'DAVAO DEL SUR',
+    cities: [{
+      city: 'CITY OF DIGOS (Capital)',
+      barangays: ['Aplaya']
+    }]
+  }]
+  const barangays = reactive([])
+  const districtItems = [{
+    id: 1,
+    name: 'District A'
+  }]
+  const cities = reactive([])
+  watch(form, (newValue, oldValue) => {
+    console.log('newValue ??:'. newValue)
+    console.log('oldValue ??:'. oldValue)
+    // form.value: {
+    //   handler (val) {
+    //     if (val.is_resident === 1) {
+    //       for (const key in this.residentData) {
+    //         this.$set(this.form, key, this.residentData[key])
+    //       }
+    //       this.setProvince()
+    //       if (val.district_id) {
+    //         this.$set(this.form, 'district', val.district_id.name)
+    //         this.barangays = this.brgyChoices
+    //       }
+    //     }
+    //     if (val.province) {
+    //       this.setProvince()
+    //     }
+    //   },
+    //   deep: true
+    // }
+  })
+  
+  function setProvince () {
+    console.log('this.form:', this.form)
+    if (this.form.value.province) {
+      this.barangays.value = []
+      // let index = findIndex(this.provinces, { province: String(this.form.province) })
+      // if (index !== -1) {
+      //   this.cities = []
+      //   for (let index2 of Object.keys(this.provinces[index].cities)) {
+      //     this.cities.push(this.provinces[index].cities[index2])
+      //   }
+      //   let cindex = findIndex(this.cities, { city: String(this.form.city) })
+      //   if (cindex !== -1) {
+      //     this.barangays.value = this.cities[cindex].barangays
+      //   } else {
+      //     this.barangays.value = this.brgyChoices
+      //   }
+      // }
+    } else {
+      this.barangays.value = this.brgyChoices
     }
   }
 </script>
