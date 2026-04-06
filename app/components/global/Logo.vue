@@ -13,30 +13,30 @@
     :class="titleClass">Infosoft</p>
   </v-flex>
 </template>
-<script>
-  import imagePath from '~/plugins/mixins/Imagepath'
-  export default {
-    mixins: [
-      imagePath
-    ],
-    props: {
-      fontStyle: String
-    },
-    computed: {
-      heightClass () {
-        if (this.$vuetify.breakpoint.lgAndUp) {
-          return '150px'
-        } else {
-          return '100px'
-        }
-      },
-      titleClass () {
-        if (this.$vuetify.breakpoint.lgAndUp) {
-          return 'title'
-        } else {
-          return 'subtitle-1'
-        }
-      }
+<script setup>
+  import { no_bg_logo } from '../app/use/useImagePath'
+  import { useDisplay } from 'vuetify'
+  import { computed } from 'vue'
+
+  const { lgAndUp } = useDisplay()
+  
+  const props = defineProps ({
+    fontStyle: String
+  })
+
+  const heightClass = computed(() => {
+    if (lgAndUp) {
+      return '150px'
+    } else {
+      return '100px'
     }
-  }
+  })
+
+  const titleClass = computed(() => {
+    if (lgAndUp) {
+      return 'title'
+    } else {
+      return 'subtitle-1'
+    }
+  })
 </script>

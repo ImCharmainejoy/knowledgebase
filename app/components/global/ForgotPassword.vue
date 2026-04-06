@@ -1,18 +1,5 @@
 <template>
-<v-row justify="center" align-items="center">
-  <v-col cols="12">
-    <v-btn
-      fixed
-      top
-      left
-      dark
-      variant="text"
-      class="global-text-color stack-highest mt-2" 
-      @click="backHome">
-      <v-icon medium class="global-text-color">mdi-chevron-left</v-icon>
-      Back
-    </v-btn>
-  </v-col>
+<v-row justify="center" align="center" class="fill-height">
   <v-col xs="12" md="8">
     <v-container fluid class="fill-height">
       <v-card class="px-5 elevation-12 global-card-border pt-2">
@@ -52,13 +39,10 @@
 </template>
 
 <script setup>
-  import Global from "~/plugins/mixins/global"
-  import imagePath from '~/plugins/mixins/imagepath'
+  // import { goTo } from '../app/use/useRoutePush.ts'
   import { ref, reactive } from 'vue'
-  import { onMounted } from 'vue'
   import { useDisplay } from 'vuetify'
 
-  const router = useRouter()
   const { lgAndUp } = useDisplay()
 
   const email = ref('')
@@ -71,9 +55,5 @@
 
   function submit () {
     console.log('submit!!')
-  }
-
-  function backHome () {
-    router.push('/')
   }
 </script>

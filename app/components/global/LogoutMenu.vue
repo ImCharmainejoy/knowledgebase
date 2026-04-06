@@ -1,228 +1,152 @@
 <template>
   <div class="text-center form-z-index">
-    <client-only>
-      <!-- <v-menu
-        v-model="menu"
-        offset-x
-        transition="slide-y-transition"
-        persistent
-        bottom
-        right
-        :close-on-click="false"
-        :close-on-content-click="false"
-        :nudge-bottom="60"
-        max-width="450px"
-      >
-        <template v-slot:activator="{ on }">
-          <v-toolbar-items  
-            v-on="on"
-            class="ma-0 pa-0 pointer"
-            >
-            <v-list
-              class="ma-0 pa-0">
-              <v-list-item
-               class="ma-0 pa-0">
-              <v-avatar
-                class="pa-1 global-bg-color"
-                size="42"
-              >
-                <span v-if="wordCount(name_initials) > 3" class="pa-2 white--text caption">{{ initialLetter(name_initials) }}</span>
-                <span v-if="wordCount(name_initials) < 4" class="pa-2 white--text text-h7">{{ initialLetter(name_initials) }}</span>
+    <v-menu v-model="menu" transition="slide-y-transition" persistent :close-on-content-click="false"
+      location="bottom end" offset="10" max-width="450px">
+      <template v-slot:activator="{ props }">
+        <div v-bind="props" class="d-flex align-center cursor-pointer pa-2">
+          <v-avatar class="global-bg-color" size="42">
+            <span :class="['text-white', wordCount(name_initials) > 3 ? 'text-caption' : 'text-h7']">
+              {{ initialLetter(name_initials) }}
+            </span>
+          </v-avatar>
+          <v-icon class="ml-1">
+            {{ menu ? 'mdi-chevron-up' : 'mdi-chevron-down' }}
+          </v-icon>
+        </div>
+      </template>
+
+      <v-card elevation="10" rounded="lg">
+        <v-list>
+          <v-list-item :title="textCapitalize(name)" :subtitle="`${email}`" class="pa-4">
+            <template v-slot:prepend>
+              <v-avatar class="global-bg-color text-white" size="60">
+                <span :class="wordCount(name) > 3 ? 'text-caption' : 'text-h7'">
+                  {{ initialLetter(name) }}
+                </span>
               </v-avatar>
-              <v-icon right v-show="!menu">keyboard_arrow_down</v-icon>
-              <v-icon right v-show="menu">keyboard_arrow_up</v-icon>
-            </v-list-item>
-            </v-list>
-          </v-toolbar-items>
-        </template>
-        <v-card>
-          <v-list>  
-            <v-list-item>
-              <v-avatar
-                class="pa-1 global-bg-color white--text"
-                size="70">
-                <span v-if="wordCount(name) > 3" class="pa-2 white--text caption">{{  
-                initialLetter(name) }}</span>
-                <span v-if="wordCount(name) < 4" class="pa-2 white--text text-h7">{{ initialLetter(name) }}</span>
-              </v-avatar>
-              </v-avatar>
-              <v-list-item-content class="pl-3">
-                <v-list-item-title class="font-weight-medium">{{ textCapitalize(name) }}</v-list-item-title>
-                <v-list-item-subtitle class="caption">{{ role_name === 'Applicant' ? textCapitalize(applicant_role_type) : role_name }}</v-list-item-subtitle>
-                <v-list-item-subtitle class="caption">{{ email }}</v-list-item-subtitle>
-              </v-list-item-content>
-            </v-list-item>
-          </v-list>
+            </template>
 
-          <v-divider></v-divider>
+            <template v-slot:subtitle>
+              <div class="text-caption">
+                {{ role_name === 'Applicant' ? textCapitalize(applicant_role_type) : role_name }}
+              </div>
+              <div class="text-caption">{{ email }}</div>
+            </template>
+          </v-list-item>
+        </v-list>
 
-          <v-list>
-            <v-list-item class="pointer log-menu"
-              v-if="roleId !== 3 && roleId !== 2 && roleId !== 5 && roleId !== 6 && roleId !== 7 && roleId !== 8 && roleId !== 9"
-              @click.enter="viewChangePass">
-              <v-list-item-action>
-                <v-icon large>mdi-lock</v-icon>
-              </v-list-item-action>
-              <v-list-item-title class="grey--text font-weight-medium">Change Password</v-list-item-title>
-            </v-list-item>
+        <v-divider></v-divider>
 
-            <v-list-item class="pointer log-menu"
-              v-if="roleId === 3"
-              @click.enter="goToProfile">
-              <v-list-item-action>
-                <v-icon large>mdi-account-box</v-icon>
-              </v-list-item-action>
-              <v-list-item-title class="grey--text font-weight-medium">My Profile</v-list-item-title>
-            </v-list-item>
+        <v-list density="comfortable">
+          <v-list-item v-if="hasRoleAccess" prepend-icon="mdi-lock" title="Change Password"
+            class="text-grey-darken-1 font-weight-medium" @click="viewChangePass"></v-list-item>
 
-            <v-list-item class="pointer log-menu"
-              @click="dialog = true, menu = false">
-              <v-list-item-action>
-                <v-icon large>mdi-logout-variant</v-icon>
-              </v-list-item-action>
-              <v-list-item-title class="grey--text font-weight-medium">Log out</v-list-item-title>
-            </v-list-item>
-          </v-list>
-        </v-card>
-      </v-menu> -->
-    </client-only>
+          <v-list-item v-if="roleId === 3" prepend-icon="mdi-account-box" title="My Profile"
+            class="text-grey-darken-1 font-weight-medium" @click="goToProfile"></v-list-item>
 
-  <global-confirm-dialog
-    :dialog="dialog"
-    @proceed="logout()"
-    @close="dialog = false"
-    message="Are you sure you want to log out ?"
-    color="global-bg-color"
-    :hasConfirm="true"
-    :hasClose="true"
-    :isOutlined="true"
-    icon="mdi-logout"
-  />
+          <v-list-item prepend-icon="mdi-logout-variant" title="Log out" class="text-grey-darken-1 font-weight-medium"
+            @click="dialog = true; menu = false"></v-list-item>
+        </v-list>
+      </v-card>
+    </v-menu>
 
-  <global-password-dialog
-    :dialog="passDialog"
-    :dialogWidth="600"
-    @change="changePassword"
-    @close="closePassDialog"
-    color="global-bg-color"
-    icon="mdi-lock"
-    :accountErrors="accountErrors"
-    :loading="passLoading"
-  />
-    <global-snackbar
-      :snack="snackbar"
-      :color="color"
-      :message="snackMsg"
-      @close="snackbar = false"
-    />
+    <GlobalConfirmDialog :dialog="dialog" @proceed="logout()" @close="dialog = false"
+      message="Are you sure you want to log out ?" color="global-bg-color" :hasConfirm="true" :hasClose="true"
+      :isOutlined="true" icon="mdi-logout" />
 
-    <global-confirm-dialog
-      :dialog="confirmDialog"
-      @close="confirmDialog = false"
-      :message="confirmMessage"
-      :color="colorStatus"
-      :hasClose="true"
-      :icon="confirmIcon"
-    />
+    <GlobalSnackbar :snack="snackbar" :color="color" :message="snackMsg" @close="snackbar = false" />
+
+    <GlobalConfirmDialog :dialog="confirmDialog" @close="confirmDialog = false" :message="confirmMessage"
+      :color="colorStatus" :hasClose="true" :icon="confirmIcon" />
   </div>
 </template>
-<script>
-  import { mapGetters, mapActions } from 'vuex'
-  import Global from '~/plugins/mixins/global'
-  import ticket from '~/plugins/mixins/ticket'
-  import profile from '~/plugins/mixins/constants/profile'
-  import { isString, omit } from 'lodash'
-  export default {
-    mixins: [
-      Global,
-      profile,
-      ticket
-    ],
-    data: () => ({
-      dialog: false,
-      menu: false,
-      passDialog: false,
-      accountErrors: {},
-      passLoading: false,
-      snackbar: false,
-      color: '',
-      snackMsg: ''
-    }),
-    computed: {
-      ...mapGetters('events', ['user'])
-    },
-    methods: {
-      ...mapActions('events', ['POST_API']),
-      viewChangePass () {
-        this.menu = false
-        this.passDialog = true
-      },
-      closePassDialog () {
-        this.passDialog = false
-      },
-      changePassword (val) {
-        this.snackbar = false
-        let form = {
-          password: val.password,
-          confirm_password: val.confirm_password,
-        }
-        if (this.validateAllFields(form)) {
-          let payload = {
-            api: 'admin/change/password',
-            ...val,
-            id: this.user?.user?.id ?? null
-          }
-          // edit here
-          this.POST_API(payload).then(res => {
-            this.closePassDialog()
-            this.snackbar = true
-            this.color = 'success'
-            this.snackMsg = 'Password changed successfully.'
-            this.$set(this.user, 'is_password_weak', res?.data?.is_password_weak ?? true)
-          }).catch(err => {
-            if (err) {
-              let errorStatus = err?.response?.status ?? ''
-              let errorData = err?.response?.data?.error ?? {}
-              if (!this.isValidationError(errorStatus)) {
-                this.passDialog = false
-                this.errorResponses(err, JSON.stringify(payload))
-              } else {
-                if (errorData) {
-                  this.passDialog = true
-                  if (errorData === 'Old password is incorrect.') {
-                    this.accountErrors['old_password'] = errorData
-                    if (isString(errorData)) {
-                      let errData = omit(this.accountErrors, 'password', 'confirm_password')
-                      this.accountErrors = errData
-                    }
-                  } else {
-                    this.accountErrors = errorData
-                  }
-                } else {
-                  this.snackbar = true
-                  this.color = 'error'
-                  this.snackMsg = 'There must be a problem updating your password. Please refer to your system administrator.'
-                }
-              }
-            }
-          }).finally(() => {
-          })
-        } else {
-          this.passDialog = true
-          this.accountErrors['password'] = 'Password field is required'
-          this.accountErrors['confirm_password'] = 'Confirm Password field is required'
-        }
-      },
-      goToProfile () {
-        this.menu = false
-        this.goTo('/dashboard')
-      },
-      logout () {
-        this.$nextTick(function () {
-          this.Logout()
-        })
-        this.goTo('/')
-      }
+<script setup>
+import { goTo } from '~/use/useRoutePush'
+import { ref } from 'vue'
+import { useEventsStore } from '@/store/events'
+import { initialLetter, wordCount, textCapitalize } from '~/use/useTextTransform'
+
+const dialog = ref(false)
+const confirmDialog = ref(false)
+const confirmMessage = ref('')
+const colorStatus = ref('')
+const confirmIcon = ref('')
+const menu = ref(false)
+const passDialog = ref(false)
+const accountErrors = ref({})
+const passLoading = ref(false)
+const snackbar = ref(false)
+const color = ref('')
+const snackMsg = ref('')
+
+const eventsStore = useEventsStore()
+
+
+const name = "Your Long Name Here"
+const name_initials = "Y L N H"
+const role_name = "Senior Software Architect"
+
+// function name_initials() {
+//   return eventsStore.user?.user?.name || ''
+// }
+// function role_name() {
+//   return eventsStore.user?.role_name || ''
+// }
+function applicant_role_type() {
+  return eventsStore.user?.applicant_role_type || ''
+}
+function email() {
+  return eventsStore.user?.user?.email || ''
+}
+function roleId() {
+  return eventsStore.user?.role_id || null
+}
+function userName() {
+  return eventsStore.user?.user?.name || ''
+}
+function viewChangePass() {
+  menu.value = false
+  passDialog.value = true
+}
+function closePassDialog() {
+  passDialog.value = false
+}
+function changePassword(val) {
+  snackbar.value = false
+  let form = {
+    password: val.password,
+    confirm_password: val.confirm_password,
+  }
+}
+function goToProfile() {
+  menu.value = false
+  goTo('/dashboard')
+}
+function logout() {
+  // useNuxtApp().$nextTick(function () {
+  //   Logout()
+  // })
+  goTo('/')
+  dialog.value = false
+}
+function validateAllFields(form) {
+  let isValid = true
+  for (const key in form) {
+    if (!form[key]) {
+      isValid = false
     }
   }
+  return isValid
+}
+function isValidationError(status) {
+  return status === 422
+}
+function errorResponses(err, payload) {
+  console.error('API Error:', err, 'Payload:', payload)
+}
+
+const hasRoleAccess = computed(() => {
+  const restrictedRoles = [2, 3, 5, 6, 7, 8, 9]
+  return !restrictedRoles.includes(roleId.value)
+})
 </script>

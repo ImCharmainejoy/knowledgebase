@@ -1,0 +1,15 @@
+export const suffixes: string[] = [
+  'Sr.',
+  'Jr.',
+  'I',
+  'II',
+  'III',
+  'IV',
+  'V',
+  'VI',
+  'VII',
+  'VIII',
+  'IX',
+  'X',
+  'XI',
+  'XII']

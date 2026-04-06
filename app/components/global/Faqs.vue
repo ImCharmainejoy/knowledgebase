@@ -1,38 +1,33 @@
 <template>
-  <v-card flat>
-    <v-card-title>FREQUENTLY ASKED QUESTION</v-card-title>
-    <v-card class="pa-5" flat>
-      <v-expansion-panels flat color="#F0F2F5" style="border: 1px solid #E5E4E4;">
+  <v-container fluid fill-height>
+    <v-card flat>
+      <v-card-title>FREQUENTLY ASKED QUESTION</v-card-title>
+      <v-card flat class="pa-5">
+        <v-expansion-panels color="#F0F2F5" style="border: 1px solid #E5E4E4;">
 
-        <v-expansion-panel
-          style="border: 1px solid #E5E4E4;"
-            v-for="(item, index) in items" :key="index">
-          <v-expansion-panel-header>
-            <strong>{{ item.title }}</strong>
-            <template v-slot:actions>
-              <v-icon>
-                mdi-arrow-right-thin
-              </v-icon>
-            </template>
-          </v-expansion-panel-header>
-          <v-expansion-panel-content>
-            <ol>
-              <li><strong>{{ item.subtitle }}</strong>
-                <ul>
-                  <li>{{ item.subtext }}</li>
-                </ul>
-              </li>
-            </ol>
-          </v-expansion-panel-content>
+          <v-expansion-panel style="border: 1px solid #E5E4E4;" v-for="(item, index) in items" :key="index">
+            <v-expansion-panel-title expand-icon="mdi-menu-down">
+              <strong>{{ item.title }}</strong>
+            </v-expansion-panel-title>
+            <v-expansion-panel-text>
+              <ol>
+                <li><strong>{{ item.subtitle }}</strong>
+                  <ul>
+                    <li>{{ item.subtext }}</li>
+                  </ul>
+                </li>
+              </ol>
+            </v-expansion-panel-text>
 
-        </v-expansion-panel>
-      </v-expansion-panels>
+          </v-expansion-panel>
+        </v-expansion-panels>
+      </v-card>
     </v-card>
-  </v-card>
+  </v-container>
 </template>
 <script>
 export default {
-  data () {
+  data() {
     return {
       items: [{
         title: 'What is Lorem Ipsum?',

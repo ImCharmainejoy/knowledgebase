@@ -1,214 +1,126 @@
 <template>
-  <v-dialog
-    :value="dialog"
-    persistent
-    :scrollable="hasDocuments ? true : false"
-    :max-width="dialogWidth ? dialogWidth : 420"
-  >
-    <v-card class="pb-3">
-      <v-card tile flat class="py-1" color="global-bg-color">
-      </v-card>
-      <v-card-title class="text-h5">
-        <v-layout wrap justify-center align-center>
-          <v-icon x-large
-          :color="color"
-          class="text-center justify-center"
-          >{{icon ? icon : 'mdi-check-circle-outline'}}</v-icon>
-        </v-layout>
-      </v-card-title>
-      <v-card-text class="text-center break-word">{{ message }}</v-card-text>
-      <v-card-text
-        :style="cardStyle"
-        v-if="hasDocuments">
-        <v-layout wrap>
-          <v-flex :class="item.flex"
-            v-for="(item, index) in docsItems" :key="index">
-            <span class="font-weight-regular" v-show="item.title">{{ item.title }}</span>
-            <span class="font-weight-regular"v-show="item.file_name">The <span class="font-weight-bold">{{ item.file_name }}</span> file have been changed as of <span class="font-weight-bold">{{ item.date }}.</span></span>
-            <span class="font-weight-regular"v-show="item.email">Email sent to <span class="font-weight-bold">{{ item.profession }}</span> with email address <span class="font-weight-bold">{{ item.email }}.</span></span>
-            <v-layout wrap class="ml-3">
-              <v-flex :class="item.flex"
-                v-for="(itemList, indexList) in item.items" :key="indexList">
-                <small class="subtitle-2 font-weight-bold">{{ indexList + 1 }}. {{ itemList.text }}</small>
-              </v-flex>
-            </v-layout>
-          </v-flex>
-        </v-layout>
+  <v-dialog :model-value="dialog" persistent :scrollable="hasDocuments" :max-width="dialogWidth || 420">
+    <v-card class="pb-3" rounded="lg">
+      <v-sheet height="8" class="global-bg-color" />
+
+      <v-card-item class="justify-center pt-6">
+        <div class="text-center">
+          <v-icon size="72" :color="color || 'success'" :icon="icon || 'mdi-check-circle-outline'" />
+        </div>
+      </v-card-item>
+
+      <v-card-text class="text-center text-body-1 px-6 pb-4">
+        {{ message }}
       </v-card-text>
-      <v-card-text
-        :style="cardStyle"
-        v-if="hasFileDocuments">
-        <v-layout wrap>
-          <v-flex :class="item.flex"
-            v-for="(item, index) in docsItems" :key="index">
-            <span class="font-weight-regular" v-show="item.title">{{ item.title }}</span>
-            <v-layout wrap class="ml-3">
-              <v-btn
-                class="global-bg-color white--text"
-                depressed
-                :href="item.link"
-                target="_blank"
-                @click="newLink(item.link)"
-              >
-                Download File<v-icon right>mdi-tray-arrow-down</v-icon>
-              </v-btn>
-            </v-layout>
-          </v-flex>
-        </v-layout>
+
+      <v-card-text v-if="hasDocuments || hasFileDocuments" :style="cardStyle" class="overflow-y-auto px-6">
+        <div v-for="(item, index) in docsItems" :key="index" :class="['mb-4', item.flex]">
+          <div v-show="item.title" class="font-weight-bold text-subtitle-1">{{ item.title }}</div>
+
+          <div v-show="item.file_name" class="text-body-2">
+            The <span class="font-weight-bold">{{ item.file_name }}</span> file has been changed as of
+            <span class="font-weight-bold">{{ item.date }}</span>.
+          </div>
+
+          <div v-show="item.email" class="text-body-2">
+            Email sent to <span class="font-weight-bold">{{ item.profession }}</span>
+            at <span class="font-weight-bold">{{ item.email }}</span>.
+          </div>
+
+          <div v-if="item.items" class="ml-4 mt-2">
+            <div v-for="(itemList, i) in item.items" :key="i" class="text-caption font-weight-bold">
+              {{ i + 1 }}. {{ itemList.text }}
+            </div>
+          </div>
+
+          <v-btn v-if="hasFileDocuments" variant="flat" class="global-bg-color text-white mt-3"
+            append-icon="mdi-tray-arrow-down" @click="newLink(item.link)">
+            Download File
+          </v-btn>
+        </div>
       </v-card-text>
-      <v-card-actions>
-        <small class="break-word"
-          v-show="hasAppTitle">
-          <p class="mb-0">Application No:</p>
-          <strong class="ml-1">{{ tableAppNo }}</strong>
-        </small>
+
+      <v-divider v-if="hasAppTitle" />
+
+      <v-card-actions class="pa-4">
+        <div v-if="hasAppTitle" class="text-caption px-2">
+          <div class="text-grey">Application No:</div>
+          <div class="font-weight-bold">{{ tableAppNo }}</div>
+        </div>
+
         <v-spacer />
-        <v-btn
-          v-if="hasClose"
-          class="global-text-style"
-          text
-          @click="$emit('close')"
-        >
-          
+
+        <v-btn v-if="hasClose" variant="text" class="global-text-style" @click="$emit('close')">
           {{ isCancel ? 'Cancel' : 'Close' }}
         </v-btn>
-        <v-btn
-          v-if="hasExport"
-          class="global-bg-color white--text"
-          depressed
-          :href="link"
-          target="_blank"
-          @click="newLink(link)"
-        >
-          Download Form<v-icon right>mdi-tray-arrow-down</v-icon>
+
+        <v-btn v-if="hasExport" variant="flat" class="global-bg-color text-white" append-icon="mdi-tray-arrow-down"
+          @click="newLink(link)">
+          Download Form
         </v-btn>
-        <v-btn
-          v-if="haschooseTitle"
-          :class="openColor ? openColor : 'global-text-style'"
-          text
-          :loading="hasChooseLoading"
-          :outlined="isOutlined"
-          @click="$emit('choose')"
-        >
-          {{ openTitle }} <v-icon v-if="haschooseIcon" right>{{ chosenIcon }}</v-icon>
+
+        <v-btn v-if="haschooseTitle" :variant="isOutlined ? 'outlined' : 'text'"
+          :class="openColor || 'global-text-style'" :loading="hasChooseLoading"
+          :append-icon="haschooseIcon ? chosenIcon : undefined" @click="$emit('choose')">
+          {{ openTitle }}
         </v-btn>
-        <v-btn
-          v-if="hasConfirm"
-          :class="confirmClass ? confirmClass : 'white--text global-bg-color'"
-          depressed
-          :loading="hasConfirmLoading"
-          :outlined="isOutlined"
-          :width="btnWidth ? btnWidth : ''"
-          @click="$emit('proceed')"
-        ><template v-slot:loader>
-          <span v-if="hasSlotLoader">{{ slotLoaderTitle }}</span>
-        </template>
+
+        <v-btn v-if="hasConfirm" variant="flat" :class="confirmClass || 'text-white global-bg-color'"
+          :loading="hasConfirmLoading" :width="btnWidth || undefined" @click="$emit('proceed')">
+          <template v-slot:loader v-if="hasSlotLoader">
+            {{ slotLoaderTitle }}
+          </template>
           {{ isConfirm ? 'Confirm' : 'Proceed' }}
         </v-btn>
       </v-card-actions>
     </v-card>
   </v-dialog>
 </template>
-<script>
-  export default {
-  	props: {
-      dialog: {
-        type: Boolean,
-        default: false
-      },
-      message: String,
-      color: String,
-      hasClose: {
-        type: Boolean,
-        default: false
-      },
-      icon: String,
-      isConfirm: {
-        type: Boolean,
-        default: false
-      },
-      hasConfirm: {
-        type: Boolean,
-        default: false
-      },
-      dialogWidth: {
-        type: Number,
-        default: 400
-      },
-      hasExport: {
-        type: Boolean,
-        default: false
-      },
-      link: String,
-      isOutlined: {
-        type: Boolean,
-        default: false
-      },
-      btnWidth: Number,
-      hasDocuments: {
-        type: Boolean,
-        default: false
-      },
-      hasFileDocuments: {
-        type: Boolean,
-        default: false
-      },
-      docsItems: {
-        type: [Array, Object]
-      },
-      haschooseTitle: {
-        type: Boolean,
-        default: false
-      },
-      openTitle: String,
-      icon: String,
-      confirmClass: String,
-      count: Number,
-      hasAppTitle: {
-        type: Boolean,
-        default: false
-      },
-      tableAppNo: String,
-      tableAppType: String,
-      openColor: String,
-      chosenIcon: String,
-      hasConfirmLoading: {
-        type: Boolean,
-        default: false
-      },
-      hasChooseLoading: {
-        type: Boolean,
-        default: false
-      },
-      haschooseIcon: {
-        type: Boolean,
-        default: false
-      },
-      isCancel: {
-        type: Boolean,
-        default: false
-      },
-      hasSlotLoader: {
-        type: Boolean,
-        default: false
-      },
-      slotLoaderTitle: String
-  	},
-    methods: {
-      newLink (payload) {
-        if (process.client) {
-          window.open(payload, '_blank')
-        }
-      }
-    },
-    computed: {
-      cardStyle () {
-        if (this.count > 7) {
-          return 'height: 500px'
-        } else {
-          return 'height: 200px'
-        }
-      }
-    }
+
+<script setup>
+import { computed } from 'vue'
+
+const props = defineProps({
+  dialog: Boolean,
+  message: String,
+  color: String,
+  icon: String,
+  hasClose: Boolean,
+  isCancel: Boolean,
+  isConfirm: Boolean,
+  hasConfirm: Boolean,
+  dialogWidth: Number,
+  hasExport: Boolean,
+  link: String,
+  isOutlined: Boolean,
+  btnWidth: [Number, String],
+  hasDocuments: Boolean,
+  hasFileDocuments: Boolean,
+  docsItems: [Array, Object],
+  haschooseTitle: Boolean,
+  openTitle: String,
+  confirmClass: String,
+  count: Number,
+  hasAppTitle: Boolean,
+  tableAppNo: String,
+  openColor: String,
+  chosenIcon: String,
+  hasConfirmLoading: Boolean,
+  hasChooseLoading: Boolean,
+  haschooseIcon: Boolean,
+  hasSlotLoader: Boolean,
+  slotLoaderTitle: String
+})
+
+const emit = defineEmits(['close', 'choose', 'proceed'])
+
+function newLink(payload) {
+  if (process.client && payload) {
+    window.open(payload, '_blank')
   }
+}
+
+const cardStyle = computed(() => ({
+  maxHeight: props.count > 7 ? '500px' : '250px'
+}))
 </script>

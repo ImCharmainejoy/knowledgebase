@@ -1,86 +1,82 @@
 <template>
-  <v-app-bar color="white" fixed clipped class="toolbar-bg elevation-1 xs12" style='padding-left: 10px; padding-right: auto; z-index: 999;'>
+  <v-app-bar color="white" fixed clipped class="toolbar-bg elevation-1 xs12"
+    style='padding-left: 10px; padding-right: auto; z-index: 999;'>
     <v-app-bar-nav-icon @click="doToggleNav(toggle = !toggle)">
     </v-app-bar-nav-icon>
-    <v-toolbar-title class="pointer" v-if="$vuetify.breakpoint.smAndUp">Mini Clean Business Solution's Development Team Infosoft</v-toolbar-title>
-    <v-toolbar-title v-if="$vuetify.breakpoint.smAndDown" class="pointer font-weight-bold caption">INFOSOFT</v-toolbar-title>
+    <v-toolbar-title class="pointer" v-if="smAndUp">Mini Clean Business Solution's Development Team
+      Infosoft</v-toolbar-title>
+    <v-toolbar-title v-if="smAndDown" class="pointer font-weight-bold caption">INFOSOFT
+    </v-toolbar-title>
     <v-spacer />
 
-    <shared-logout-menu />
+    <GlobalLogoutMenu />
   </v-app-bar>
 </template>
-<script>
-  import Global from '~/plugins/mixins/global'
-  import imagepath from '~/plugins/mixins/Imagepath'
-  import { mapMutations, mapGetters } from 'vuex'
-  import { includes } from 'lodash'
-  export default {
-    mixins: [
-      Global,
-      imagepath
-    ],
-    data () {
-      return {
-        toggle: false,
-        openMenu: false
-      }
-    },
-    computed: {
-      ...mapGetters('events', ['drawer', 'user']),
-      routePath () {
-        return this.$nuxt._route.path
-      },
-      fontSize () {
-        if (this.$vuetify.breakpoint.smAndUp) {
-          return 'text-h7'
-        } else {
-          return 'caption'
-        }
-      },
-      isToken () {
-        const token = localStorage.getItem('token')
-        if (!token) return false
-        return true
-      },
-      isRemarkedDocument () {
-        return this.routePath === '/remarkeduploads'
-      }
-    },
-    watch: {
-      drawer: {
-        handler (val) {
-          this.toggle = val
-        },
-        deep: true
-      }
-    },
-    methods: {
-      ...mapMutations('events', ['SET_DRAWER']),
-      hasViewRoute (route) {
-        return includes(route, 'viewmore')
-      },
-      doToggleNav (val) {
-        this.SET_DRAWER(val)
-      },
-      goToRegister () {
-        this.SET_PRIVACY_DIALOG(true)
-        this.$router.push({ name: 'index-registerbusiness' })
-      },
-      goToLogin () {
-        this.SET_IS_TOOLBAR(true)
-        this.SET_VIEW_MORE_DIALOG(true)
-        this.SET_IS_EMAIL(false)
-      },
-      goToBusiness () {
-        this.$nextTick(function () {
-          this.Logout()
-        })
-        this.$router.push({ name: 'index-businessincentives' })
-      }
-    },
-    mounted () {
-      this.toggle = this.drawer
-    }
+<script setup>
+import { useEventsStore } from '~/store/events'
+import { includes } from 'lodash'
+import { ref, computed, watch, onMounted } from 'vue'
+import { goTo } from '~/use/useRoutePush'
+
+const toggle = ref(false)
+const openMenu = ref(false)
+
+const { smAndUp, smAndDown } = useDisplay()
+
+const fontSize = computed(() => {
+  if (smAndUp) {
+    return 'text-h7'
+  } else {
+    return 'caption'
   }
+})
+
+const isToken = computed(() => {
+  const token = localStorage.getItem('token')
+  if (!token) return false
+  return true
+})
+
+const routePath = computed(() => {
+  return useNuxtApp().$route.path
+})
+const isRemarkedDocument = computed(() => {
+  return routePath.value === '/remarkeduploads'
+})
+
+const eventsStore = useEventsStore()
+
+watch(() => eventsStore.drawer, (val) => {
+  toggle.value = val
+}, { deep: true })
+
+function hasViewRoute(route) {
+  return includes(route, 'viewmore')
+}
+function doToggleNav(val) {
+  eventsStore.setDrawer(val)
+}
+function goToRegister() {
+  // eventsStore.SET_PRIVACY_DIALOG(true)
+  goTo({ name: 'index-registerbusiness' })
+}
+function goToLogin() {
+  eventsStore.SET_IS_TOOLBAR(true)
+  eventsStore.SET_VIEW_MORE_DIALOG(true)
+  eventsStore.SET_IS_EMAIL(false)
+}
+function goToBusiness() {
+  useNuxtApp().$nextTick(function () {
+    // Logout()
+  })
+  goTo({ name: 'index-businessincentives' })
+}
+
+onMounted(() => {
+  toggle.value = eventsStore.drawer
+})
+
+onMounted(() => {
+  // Cleanup if needed
+})  
 </script>
-  

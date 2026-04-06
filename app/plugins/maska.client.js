@@ -1,12 +1,5 @@
-import { Mask } from 'maska'
+import { vMaska } from "maska/vue" // Add /vue to the end
 
 export default defineNuxtPlugin((nuxtApp) => {
-  nuxtApp.vueApp.directive('maska', {
-    mounted(el, binding) {
-      new Mask({
-        mask: binding.value,
-        el,
-      })
-    },
-  })
+  nuxtApp.vueApp.directive("maska", vMaska)
 })

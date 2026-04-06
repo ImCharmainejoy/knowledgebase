@@ -6,37 +6,49 @@ export default defineNuxtConfig({
   future: {
     compatibilityVersion: 4
   },
-
-  head: {
-    title: 'infosoft',
-    meta: [
-      { charset: 'utf-8' },
-      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { hid: 'description',
-        name: 'description',
-        content: 'We are a multi-awarded software company based in Davao, specializing in software and staff augmentation services. For 9 years, we’ve created positive experiences and quality products for local and international clients. We serve local governments and private organizations with meticulous attention to detail and reasonable pricing. PhilGEPS registered, we have an established government portfolio.' },
-      { property: "og:site_name", content: "infosoft" },
-      { hid: "og:type", property: "og:type", content: "website" },
-      {
-        hid: "og:url",
-        property: "og:url",
-        content: "https://infosoft.com",
+  routeRules: {
+    // Set layout for specific route
+    '/client': { redirect: '/client/dashboard' },
+    '/admin': { redirect: '/admin/dashboard' },
+    // // Set layout for multiple routes
+    '/client/**': { appLayout: 'client-default' },
+    // // Set layout for multiple routes
+    '/admin/**': { appLayout: 'admin-default' },
+    // // Disable layout for a route
+    // '/landing': { appLayout: false },
+  },
+  app: {
+    head: { 
+        title: 'infosoft',
+        meta: [
+          { charset: 'utf-8' },
+          { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+          { key: 'description',
+            name: 'description',
+            content: 'We are a multi-awarded software company based in Davao, specializing in software and staff augmentation services. For 9 years, we’ve created positive experiences and quality products for local and international clients. We serve local governments and private organizations with meticulous attention to detail and reasonable pricing. PhilGEPS registered, we have an established government portfolio.' },
+          { property: "og:site_name", content: "infosoft" },
+          { key: "og:type", property: "og:type", content: "website" },
+          {
+            key: "og:url",
+            property: "og:url",
+            content: "https://infosoft.com",
+          },
+          {
+            key: "og:title",
+            property: "og:title",
+            content: "infosoft",
+          },
+          {
+            key: "og:description",
+            property: "og:description",
+            content:
+              "The infosoft is a specially designed web-based application designed to assist the province of Camiguin's local government unit in streamlining and expediting the processes involved in providing aid to the public.",
+          },
+        ],
+        link: [
+          { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }
+        ]
       },
-      {
-        hid: "og:title",
-        property: "og:title",
-        content: "infosoft",
-      },
-      {
-        hid: "og:description",
-        property: "og:description",
-        content:
-          "The infosoft is a specially designed web-based application designed to assist the province of Camiguin's local government unit in streamlining and expediting the processes involved in providing aid to the public.",
-      },
-    ],
-    link: [
-      { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }
-    ]
   },
 
   ssr: false,
@@ -52,7 +64,7 @@ export default defineNuxtConfig({
   },
 
   build: {
-    transpile: ['vuetify'],
+    transpile: ['vuetify', 'maska']
   },
 
   vite: {
@@ -69,7 +81,8 @@ export default defineNuxtConfig({
   modules: [
     '@nuxt/fonts',
     'vuetify-nuxt-module',
-    '@nuxt/eslint'],
+    '@nuxt/eslint',
+    '@pinia/nuxt'],
    $production: {
     routeRules: {
       '/**': { isr: true }
@@ -106,10 +119,10 @@ export default defineNuxtConfig({
   // },
   runtimeConfig: {
     // The private keys which are only available within server-side
-    apiSecret: '123',
+    apiSecret: process.env.NUXT_API_SECRET,
     // Keys within public, will be also exposed to the client-side
     public: {
-      apiBase: '/api'
+      apiBaseUrl: process.env.API_URL
     }
   }
 })
