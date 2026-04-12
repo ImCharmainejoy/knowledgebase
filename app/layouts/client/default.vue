@@ -9,7 +9,7 @@
 </template>
 <script setup>
 const items = [
-    { title: 'Dashboard', icon: 'mdi-home', name: 'dashboard' },
-    { title: 'FAQ', icon: 'mdi-frequently-asked-questions', name: 'faqs' }
+    { title: 'Dashboard', icon: 'mdi-home', name: 'index-client-dashboard' },
+    { title: 'FAQ', icon: 'mdi-frequently-asked-questions', name: 'index-client-faqs' }
 ]
 </script>

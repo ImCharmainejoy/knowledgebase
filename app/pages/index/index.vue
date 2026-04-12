@@ -9,14 +9,15 @@
 <script setup>
 import { goTo } from '~/use/useRoutePush'
 const handleLogin = () => {
-  const role = 'admin' // Replace with actual role from your auth store
+  const role = 'client' // Replace with actual role from your auth store
+  console.log('role:', role)
 
   if (role === 'admin') {
-    goTo('/admin/dashboard')
+    goTo('index-admin-dashboard')
   } else if (role === 'client') {
-    goTo('/client/dashboard')
+    goTo('index-client-dashboard')
   } else {
-    return goTo('/')
+    return goTo('index')
   }
   console.log('Login successful!')
 }

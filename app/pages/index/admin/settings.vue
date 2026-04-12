@@ -1,3 +1,3 @@
 <template>
-    <span>Redirecting to admin settings...</span>
+    <NuxtPage />
 </template>
