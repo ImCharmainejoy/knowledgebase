@@ -41,6 +41,9 @@
           <v-list-item v-if="hasRoleAccess" prepend-icon="mdi-lock" title="Change Password"
             class="text-grey-darken-1 font-weight-medium" @click="viewChangePass"></v-list-item>
 
+          <v-list-item v-if="hasRoleAccess" prepend-icon="mdi-account-switch" title="Switch Account"
+            class="text-grey-darken-1 font-weight-medium" @click="goToSwitchAccount"></v-list-item>
+
           <v-list-item v-if="roleId === 3" prepend-icon="mdi-account-box" title="My Profile"
             class="text-grey-darken-1 font-weight-medium" @click="goToProfile"></v-list-item>
 
@@ -58,6 +61,8 @@
 
     <GlobalConfirmDialog :dialog="confirmDialog" @close="confirmDialog = false" :message="confirmMessage"
       :color="colorStatus" :hasClose="true" :icon="confirmIcon" />
+
+    <GlobalSwitchNavigation :items="switchedItems" />
   </div>
 </template>
 <script setup>
@@ -149,4 +154,13 @@ const hasRoleAccess = computed(() => {
   const restrictedRoles = [2, 3, 5, 6, 7, 8, 9]
   return !restrictedRoles.includes(roleId.value)
 })
+
+function goToSwitchAccount () {
+
+}
+
+const switchedItems = [
+    { title: 'Secretary', icon: 'mdi-account-arrow-left', name: 'index-secretary-dashboard' },
+    { title: 'Admin', icon: 'mdi-account-arrow-left', name: 'index-admin-dashboard' }
+]
 </script>

@@ -3,177 +3,353 @@
     <v-container fluid class="fill-height">
       <v-row justify="center" align-items="center">
         <v-col cols="12" md="11">
-          <v-row justify="center" align-items="center" class="mb-12">
-            <v-col cols="12">
-              <v-card-title>Register an Account</v-card-title>
+          <v-row justify="center" align-items="center">
+            <v-col cols="12" class="py-0">
+              <v-card-title class="text-title-large">Register an Account</v-card-title>
             </v-col>
             <v-col cols="12">
               <v-row>
                 <v-col cols="12">
                   <v-row>
-                    <v-col cols="12">
-                      <small>Basic Information</small>
+                    <v-col cols="12" class="py-0">
+                      <small class="text-title-large font-weight-bold">Basic Information</small>
                       <v-row>
-                        <v-col cols="12" md="6" lg="3">
-                          <small>First Name<span class="pl-1 red--text title">*</span></small>
-                          <v-text-field v-model="form.first_name" variant="solo-filled" flat density="compact"
-                            placeholder="First Name" bg-color="#F0F2F7" color="#223345" class="mx-2"
-                            :error-messages="errors['first_name']"></v-text-field>
+                        <v-col cols="12" md="6" lg="3" class="mb-0 pb-0">
+                          <small>First Name<span class="pl-1 text-red text-title-large">*</span></small>
+                          <v-text-field
+                            hide-spin-buttons
+                            flat
+                            variant="solo-filled"
+                            density="compact"
+                            :hide-details="errors['first_name'] ? false : true"
+                            v-model="form.first_name"
+                            placeholder="Enter First Name"
+                            bg-color="#F0F2F7"
+                            color="#223345"
+                            class="mx-2 my-0"
+                            :error-messages="errors['first_name']">
+                          </v-text-field>
                         </v-col>
                         <v-col cols="12" md="6" lg="3">
-                          <small>Middle Name<span class="pl-1 title"></span></small>
-                          <v-text-field v-model="form.middle_name" variant="solo-filled" flat density="compact"
-                            placeholder="Middle Name" bg-color="#F0F2F7" color="#223345" class="mx-2"
-                            :error-messages="errors['middle_name']"></v-text-field>
+                          <small>Middle Name<span class="pl-1 text-title-large"></span></small>
+                          <v-text-field
+                            hide-spin-buttons
+                            flat
+                            variant="solo-filled"
+                            density="compact"
+                            :hide-details="errors['middle_name'] ? false : true"
+                            v-model="form.middle_name"
+                            placeholder="Enter Middle Name"
+                            bg-color="#F0F2F7"
+                            color="#223345"
+                            class="mx-2 my-0"
+                            :error-messages="errors['middle_name']">
+                          </v-text-field>
                         </v-col>
                         <v-col cols="12" md="6" lg="3">
-                          <small>Last Name<span class="pl-1 red--text title">*</span></small>
-                          <v-text-field v-model="form.last_name" variant="solo-filled" flat density="compact"
-                            placeholder="Last Name" bg-color="#F0F2F7" color="#223345" class="mx-2"
-                            :error-messages="errors['last_name']"></v-text-field>
+                          <small>Last Name<span class="pl-1 text-red text-title-large">*</span></small>
+                          <v-text-field
+                            hide-spin-buttons
+                            flat
+                            variant="solo-filled"
+                            density="compact"
+                            :hide-details="errors['last_name'] ? false : true"
+                            v-model="form.last_name"
+                            placeholder="Enter Last Name"
+                            bg-color="#F0F2F7"
+                            color="#223345"
+                            class="mx-2 my-0"
+                            :error-messages="errors['last_name']">
+                          </v-text-field>
                         </v-col>
                         <v-col cols="12" md="6" lg="3">
-                          <small>Suffix<span class="pl-1 title"></span></small>
-                          <v-autocomplete v-model="form.suffix" :items="suffixes" variant="solo-filled" flat
-                            density="compact" bg-color="#F0F2F7" base-color="#223345" placeholder="Select Suffix"
-                            return-string class="mx-2" required :error-messages="errors['suffix']">
+                          <small>Suffix<span class="pl-1 text-title-large"></span></small>
+                          <v-autocomplete
+                            hide-spin-buttons
+                            flat
+                            return-string
+                            :items="suffixes"
+                            :hide-details="errors['suffix'] ? false : true"
+                            variant="solo-filled"
+                            density="compact"
+                            v-model="form.suffix"
+                            placeholder="Select Suffix"
+                            bg-color="#F0F2F7"
+                            color="#223345"
+                            class="mx-2 my-0"
+                            :error-messages="errors['suffix']">
                           </v-autocomplete>
                         </v-col>
                         <v-col cols="12" md="6">
-                          <small>Contact No. (Please make sure to use your active contact number for application
-                            tracking purposes.)<span class="pl-1 red--text title">*</span></small>
-                          <v-text-field v-model="form.contact" variant="solo-filled" flat density="compact"
-                            placeholder="Contact No." bg-color="#F0F2F7" color="#223345" v-maska="'###-###-####'"
-                            :masked="true" prefix="+63" class="mx-2" :error-messages="errors['contact']"></v-text-field>
+                          <small>Contact No.<span class="pl-1 text-red text-title-large">*</span></small>
+                          <v-text-field
+                            hide-spin-buttons
+                            flat
+                            variant="solo-filled"
+                            density="compact"
+                            :hide-details="errors['contact'] ? false : true"
+                            prefix="+63"
+                            v-model="form.contact"
+                            v-maska="'###-###-####'"
+                            :masked="true"
+                            placeholder="Enter Contact No."
+                            bg-color="#F0F2F7"
+                            color="#223345"
+                            class="mx-2 my-0"
+                            :error-messages="errors['contact']">
+                          </v-text-field>
                         </v-col>
-                        <v-col cols="12" md="3">
-                          <small>Gender<span class="pl-1 red--text title">*</span></small>
-                          <v-radio-group v-model="form.gender" row :error-messages="errors['gender']" class="my-0 py-2">
+                        <v-col cols="12" md="6">
+                          <small>Gender<span class="pl-1 text-red text-title-large">*</span></small>
+                          <v-radio-group
+                            inline
+                            density="comfortable"
+                            :hide-details="errors['gender'] ? false : true"
+                            v-model="form.gender"
+                            :error-messages="errors['gender']"
+                            class="my-0 py-2">
                             <v-radio label="Male" value="Male"></v-radio>
                             <v-radio label="Female" value="Female"></v-radio>
                           </v-radio-group>
                         </v-col>
-                        <v-col cols="12" md="3">
-                          <small>PSN (PhilSys Number)<span class="pl-1 title"></span></small>
-                          <v-text-field v-model="form.psn" variant="solo-filled" flat density="compact"
-                            v-maska="'####-####-####-####'" placeholder="####-####-####-####" bg-color="#F0F2F7"
-                            color="#223345" class="mx-2"></v-text-field>
-                        </v-col>
                       </v-row>
                     </v-col>
-                    <v-col cols="12">
-                      <small class="subtitle-1 font-weight-medium">Address Information</small>
+                    <v-col cols="12" class="pb-1">
+                      <small class="text-title-large font-weight-bold">Address Information</small>
                       <v-row>
                         <v-col cols="12">
                           <small class="ml-3">Status of Residence in Davao City
-                            <span class="pl-1 red--text">*</span><span class="pl-1 red--text title">*</span></small>
-                          <v-radio-group v-model="form.is_resident" class="ml-3 my-0 py-2" inline>
+                            <span class="pl-1 text-red text-title-large">*</span></small>
+                          <v-radio-group
+                            inline
+                            density="comfortable"
+                            :hide-details="errors['is_resident'] ? false : true"
+                            v-model="form.is_resident"
+                            :error-messages="errors['is_resident']"
+                            class="ml-3 my-0 py-2">
                             <v-radio label="Resident" :value="1"></v-radio>
                             <v-radio label="Non-Resident" :value="0"></v-radio>
                           </v-radio-group>
                         </v-col>
                         <v-col cols="12">
-                          <small>Owner’s Address (No.,Street)<span class="pl-1 red--text title">*</span></small>
-                          <v-text-field v-model="form.complete_address" variant="solo-filled" flat density="compact"
-                            placeholder="Complete Address" bg-color="#F0F2F7" color="#223345" class="mx-2"
-                            :error-messages="errors['complete_address']"></v-text-field>
+                          <small>Owner’s Address (No.,Street)<span class="pl-1 text-red text-title-large">*</span></small>
+                          <v-text-field
+                            hide-spin-buttons
+                            flat
+                            variant="solo-filled"
+                            density="compact"
+                            :hide-details="errors['complete_address'] ? false : true"
+                            v-model="form.complete_address"
+                            v-maska="'###-###-####'"
+                            :masked="true"
+                            placeholder="Enter Complete Address"
+                            bg-color="#F0F2F7"
+                            color="#223345"
+                            class="mx-2 my-0"
+                            :error-messages="errors['complete_address']">
+                          </v-text-field>
                         </v-col>
                         <v-col cols="12" md="4">
-                          <small>Country<span class="pl-1 red--text title">*</span></small>
-                          <v-autocomplete v-model="form.country" :items="countries" variant="solo-filled" flat
-                            density="compact" :disabled="form.is_resident === 1" bg-color="#F0F2F7" color="#223345"
-                            placeholder="Select Country" return-object item-text="name" item-value="name" class="mx-2"
-                            required :error-messages="errors['country']">
+                          <small>Country<span class="pl-1 text-red text-title-large">*</span></small>
+                          <v-autocomplete
+                            variant="solo-filled"
+                            flat
+                            density="compact"
+                            :items="countries"
+                            :hide-details="errors['country'] ? false : true"
+                            v-model="form.country"
+                            :disabled="form.is_resident === 1"
+                            bg-color="#F0F2F7"
+                            color="#223345"
+                            placeholder="Select Country"
+                            return-object
+                            item-title="name"
+                            item-value="name"
+                            class="mx-2"
+                            :error-messages="errors['country']">
                           </v-autocomplete>
                         </v-col>
-                        <v-col cols="12" md="4">
-                          <small>Province<span class="pl-1 red--text title">*</span></small>
-                          <v-autocomplete v-model="form.province" :items="provinces" variant="solo-filled" flat
-                            density="compact" :disabled="form.is_resident === 1 || form.country !== 'PHILIPPINES'"
-                            bg-color="#F0F2F7" color="#223345" placeholder="Select Province" return-string
-                            item-title="province" item-value="province" class="mx-2" required
+                        <v-col cols="12" md="4"
+                          v-if="form.country == 'PHILIPPINES'">
+                          <small>Province<span class="pl-1 text-red text-title-large">*</span></small>
+                          <v-autocomplete
+                            variant="solo-filled"
+                            flat
+                            density="compact" 
+                            :items="provinces"
+                            :hide-details="errors['province'] ? false : true"
+                            v-model="form.province"
+                            :disabled="form.is_resident === 1 || form.country !== 'PHILIPPINES'"
+                            bg-color="#F0F2F7"
+                            color="#223345"
+                            placeholder="Select Province"
+                            return-object
+                            item-title="province"
+                            item-value="province"
+                            class="mx-2"
                             :error-messages="errors['province']">
                           </v-autocomplete>
                         </v-col>
-                        <v-col cols="12" md="4">
-                          <small>City<span class="pl-1 red--text title">*</span></small>
-                          <v-autocomplete v-if="form.is_resident === 0" v-model="form.city" :items="cities"
-                            variant="solo-filled" flat density="compact" return-string
-                            :disabled="form.country !== 'PHILIPPINES'" bg-color="#F0F2F7" color="#223345"
-                            placeholder="Select City" item-text="city" item-value="city" class="mx-2"
+                        <v-col cols="12" md="4"
+                          v-if="form.country == 'PHILIPPINES'">
+                          <small>City<span class="pl-1 text-red text-title-large">*</span></small>
+                          <v-autocomplete
+                            variant="solo-filled"
+                            flat
+                            density="compact"
+                            :hide-details="errors['city'] ? false : true"
+                            v-model="form.city"
+                            :items="cities"
+                            return-object
+                            :disabled="form.country !== 'PHILIPPINES'"
+                            bg-color="#F0F2F7"
+                            color="#223345"
+                            placeholder="Select City"
+                            item-title="city"
+                            item-value="city"
+                            class="mx-2"
                             :error-messages="errors['city']">
                           </v-autocomplete>
-                          <v-text-field v-model="form.city" variant="solo-filled" flat density="compact"
-                            v-if="form.is_resident === 1" :disabled="form.is_resident === 1" placeholder="City"
-                            bg-color="#F0F2F7" color="#223345" class="mx-2"
-                            :error-messages="errors['city']"></v-text-field>
                         </v-col>
-                        <v-col cols="12" md="4" v-if="form.is_resident === 1">
-                          <small>District<span class="pl-1 red--text title">*</span></small>
-                          <v-autocomplete v-model="form.district_id" :items="districtItems" variant="solo-filled" flat
-                            density="compact" return-object bg-color="#F0F2F7" color="#223345"
-                            placeholder="Select District" item-title="name" item-value="name" class="mx-2"
+                        <v-col cols="12" md="4"
+                          v-if="form.is_resident === 1 && form.city === `CITY OF DAVAO`
+                          && form.country == 'PHILIPPINES'">
+                          <small>District<span class="pl-1 text-red text-title-large">*</span></small>
+                          <v-autocomplete
+                            variant="solo-filled"
+                            flat
+                            density="compact"
+                            :items="districtItems"
+                            :hide-details="errors['district'] ? false : true"
+                            v-model="form.district_id"
+                            return-string
+                            bg-color="#F0F2F7"
+                            color="#223345"
+                            placeholder="Select District"
+                            item-title="name"
+                            item-value="name"
+                            class="mx-2"
                             :error-messages="errors['district']">
                           </v-autocomplete>
                         </v-col>
-                        <v-col cols="12" md="4">
-                          <small>Barangay<span class="pl-1 red--text title">*</span></small>
-                          <v-autocomplete v-model="form.barangay" :items="barangays" variant="solo-filled" flat
-                            density="compact" :disabled="form.country !== 'PHILIPPINES'" return-string
-                            bg-color="#F0F2F7" color="#223345" placeholder="Select Barangay" item-text="name"
-                            item-value="name" class="mx-2" :error-messages="errors['barangay']">
+                        <v-col cols="12" md="4"
+                          v-if="form.country == 'PHILIPPINES'">
+                          <small>Barangay<span class="pl-1 text-red text-title-large">*</span></small>
+                          <v-autocomplete
+                            variant="solo-filled"
+                            flat
+                            density="compact"
+                            :items="barangays"
+                            :hide-details="errors['barangay'] ? false : true"
+                            v-model="form.barangay"
+                            :disabled="form.country !== 'PHILIPPINES'"
+                            return-string
+                            bg-color="#F0F2F7"
+                            color="#223345"
+                            placeholder="Select Barangay"
+                            item-title="name"
+                            item-value="name"
+                            class="mx-2"
+                            :error-messages="errors['barangay']">
                           </v-autocomplete>
                         </v-col>
                         <v-col cols="12" md="4">
-                          <small>Zip Code<span class="pl-1 red--text title">*</span></small>
-                          <v-text-field v-model="form.zipcode" variant="solo-filled" flat density="compact"
-                            bg-color="#F0F2F7" color="#223345" class="mx-2"
-                            :error-messages="errors['zipcode']"></v-text-field>
+                          <small>Zip Code<span class="pl-1 text-red text-title-large">*</span></small>
+                          <v-text-field
+                            variant="solo-filled"
+                            flat
+                            density="compact"
+                            :hide-details="errors['zipcode'] ? false : true"
+                            v-model="form.zipcode"
+                            bg-color="#F0F2F7"
+                            color="#223345"
+                            class="mx-2"
+                            :error-messages="errors['zipcode']">
+                          </v-text-field>
                         </v-col>
                       </v-row>
                     </v-col>
                   </v-row>
                 </v-col>
-                <v-col cols="12">
-                  <small class="subtitle-1 font-weight-bold">Account Information</small>
+                <v-col cols="12" class="pb-1">
+                  <small class="text-title-large font-weight-bold">Account Information</small>
                   <v-row>
                     <v-col cols="12">
-                      <small>Email Address<span class="pl-1 red--text title">*</span></small>
-                      <v-text-field variant="solo-filled" flat density="compact" autocomplete="off" v-model="form.email"
-                        bg-color="#F0F2F7" color="#223345" class="mx-2" prepend-inner-icon="mdi-email"
-                        @keyup.enter="submit()" :error-messages="errors['email']" />
+                      <small>Email Address<span class="pl-1 text-red text-title-large">*</span></small>
+                      <v-text-field
+                        variant="solo-filled"
+                        flat
+                        density="compact"
+                        autocomplete="off"
+                        :hide-details="errors['email'] ? false : true"
+                        v-model="form.email"
+                        bg-color="#F0F2F7"
+                        color="#223345"
+                        class="mx-2"
+                        prepend-inner-icon="mdi-email"
+                        @keyup.enter="submit()"
+                        :error-messages="errors['email']" />
                     </v-col>
                   </v-row>
                 </v-col>
                 <v-col cols="12">
                   <v-row>
-                    <v-col cols="12">
-                      <GlobalPasswordInfoCard :twelve_char="requireTwelveChar(form.password)"
+                    <v-col cols="12" md="6">
+                      <small>Password<span class="pl-1 text-red text-title-large">*</span></small>
+                      <v-text-field
+                        variant="solo-filled"
+                        flat
+                        density="compact"
+                        bg-color="#F0F2F7"
+                        @keyup.enter="submit()"
+                        autocomplete="off"
+                        :append-inner-icon="show.value ? 'mdi-eye-off' : 'mdi-eye'"
+                        :type="show.value ? 'text' : 'password'"
+                        @click:appendInner="changeType(show)"
+                        v-model="form.password"
+                        light
+                        class="mx-2" prepend-inner-icon="mdi-lock"
+                        :error-messages="errors['password']"
+                        @input="checkPassword(form.password)" />
+                        <div class="text-caption mb-1 mx-2" :class="`text-${strengthInfo(progress).color}`">
+                          {{ strengthInfo(progress).text }}
+                        </div>
+
+                        <div class="d-flex mb-4 mx-2" style="gap: 8px;">
+                          <v-progress-linear
+                            v-for="i in 3"
+                            :key="i"
+                            :model-value="getProgressSegment(i, progress)"
+                            :color="strengthInfo(progress).color"
+                            height="6"
+                            rounded
+                          ></v-progress-linear>
+                        </div>
+
+                      <GlobalPasswordInfoCard
+                        v-if="form.password"
+                        :twelve_char="requireTwelveChar(form.password)"
                         :contains_number="containsNumber(form.password)"
                         :contains_uppercase="containsUppercase(form.password)"
                         :contains_lowercase="containsLowercase(form.password)"
                         :contains_special_char="containsSpecialChar(form.password)" />
                     </v-col>
                     <v-col cols="12" md="6">
-                      <small>Password<span class="pl-1 red--text title">*</span>:</small>
-                      <v-text-field variant="solo-filled" flat density="compact" bg-color="#F0F2F7"
-                        @keyup.enter="submit()" autocomplete="off"
-                        :append-inner-icon="show.value ? 'mdi-eye-off' : 'mdi-eye'"
-                        :type="show.value ? 'text' : 'password'" @click:appendInner="changeType(show)"
-                        v-model="form.password" light class="mx-2" prepend-inner-icon="mdi-lock"
-                        :error-messages="errors['password']" :rules="[rules.required, rules.min, rules.strength]"
-                        @input="checkPassword(form.password)" :color="score(form.password).color" />
-                    </v-col>
-                    <v-col cols="12" md="6">
-                      <small>Confirm Password<span class="pl-1 red--text title">*</span></small>
-                      <v-text-field variant="solo-filled" flat density="compact" bg-color="#F0F2F7"
+                      <small>Confirm Password<span class="pl-1 text-red text-title-large">*</span></small>
+                      <v-text-field
+                        variant="solo-filled"
+                        flat
+                        density="compact"
+                        bg-color="#F0F2F7"
                         @keyup.enter="submit()" autocomplete="off"
                         :append-inner-icon="show1.value ? 'mdi-eye-off' : 'mdi-eye'"
-                        :type="show1.value ? 'text' : 'password'" @click:appendInner="changeType(show1)"
-                        v-model="form.confirm_password" light class="mx-2" prepend-inner-icon="mdi-lock"
-                        :error-messages="errors['confirm_password']"
-                        :rules="[rules.required, rules.min, rules.strength]"
-                        :color="score(form.confirm_password).color" />
+                        :type="show1.value ? 'text' : 'password'"
+                        @click:appendInner="changeType(show1)"
+                        v-model="form.confirm_password"
+                        light
+                        class="mx-2"
+                        prepend-inner-icon="mdi-lock"
+                        :error-messages="errors['confirm_password']"/>
                     </v-col>
                   </v-row>
                 </v-col>
@@ -201,7 +377,8 @@ import { districtItems } from '~/use/useDistrict'
 import {
   requireTwelveChar, containsNumber,
   containsUppercase, containsLowercase,
-  containsSpecialChar, checkPassword, rules, score
+  containsSpecialChar, checkPassword, getProgressSegment,
+  strengthInfo
 } from '~/use/useSecurity'
 import { findIndex } from 'lodash'
 import { ref, reactive, watch } from 'vue'
@@ -216,7 +393,6 @@ function changeType(show) {
 
 const form = reactive({
   is_resident: 1,
-  city: 'Davao City',
   country: 'PHILIPPINES',
   province: 'DAVAO DEL SUR',
   city: 'CITY OF DAVAO',
@@ -247,7 +423,7 @@ const residentData = {
 
 const nonResidentData = {
   province: '',
-  city: '',
+  city: {},
   district_id: ''
 }
 
@@ -311,4 +487,23 @@ function verify(payload) {
   //   this.loading = false
   // })
 }
+
+const isLongEnough = computed(() => form.password.length >= 12)
+const hasNumber = computed(() => /\d/.test(form.password))
+const hasCapital = computed(() => /[A-Z]/.test(form.password))
+const hasLowercase = computed(() => /[a-z]/.test(form.password))
+const hasSpecial = computed(() => /[!@#$%^&*(),.?":{}|<>]/.test(form.password))
+
+const requirements = computed(() => [
+  { text: 'Longer than 12 characters', met: isLongEnough.value },
+  { text: 'Contains number', met: hasNumber.value },
+  { text: 'Contains capital letter', met: hasCapital.value },
+  { text: 'Contains lowercase letter', met: hasLowercase.value },
+  { text: 'Contains special character', met: hasSpecial.value },
+])
+
+const progress = computed(() => {
+  const metCount = requirements.value.filter(r => r.met).length
+  return (metCount / requirements.value.length) * 100
+})
 </script>

@@ -33,13 +33,21 @@ export function checkPassword (password: any) {
 type Rules = {
   required(value: any): string | boolean,
   min(v: string | any[]): string | string | boolean,
-  strength(v: {score: number}): string | boolean
+  complexity(v: {score: number}): string | boolean,
+  zxcvbn(v: {score: number}): string | boolean
 }
 
 export const rules: Rules = {
     required: value => !!value || 'Enter a password',
     min: v => v.length >= 12 || 'Use 12 characters or more for your password',
-    strength: v => (v).score >= 3 || 'Please choose a stronger password. Try a mix of letters, numbers, and symbols.'
+    complexity: v => {
+        const pattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&_])[A-Za-z\d@$!%*?&_]{12,}$/;
+        return pattern.test(v) || 'Include upper, lower, number, and symbol.';
+    },
+    zxcvbn: v => {
+        const strength = score(v);
+        return strength.value >= 75 || `Security level: ${strength.hint}. Try making it less predictable.`;
+    }
 }
 
 import zxcvbn from 'zxcvbn'
@@ -48,35 +56,37 @@ export function score (password: any) {
     const result = zxcvbn(password)
 
     switch (result.score) {
-    case 4:
-        return {
-        color: "light-blue",
-        value: 100,
-        hint: 'Password is Strong'
-        }
     case 3:
         return {
-        color: "light-green",
-        value: 75,
-        hint: 'Password is Medium'
-        }
+            color: "green",
+            value: 100,
+            hint: 'Password is Strong'
+            }
     case 2:
         return {
-        color: "yellow",
-        value: 50,
-        hint: 'Password is Average'
-        }
-    case 1:
-        return {
-        color: "orange",
-        value: 25,
-        hint: 'Password is Poor'
-        }
+            color: "warning",
+            value: 50,
+            hint: 'Password is Average'
+            }
     default:
         return {
-        color: "red",
-        value: 0,
-        hint: 'Password is Weak'
-        }
+            color: "red",
+            value: 0,
+            hint: 'Password is Weak'
+            }
     }
+}
+
+export function getProgressSegment (i: number, progress: any) {
+  const segmentMax = i * 33.33
+  const segmentMin = (i - 1) * 33.33
+  if (progress >= segmentMax) return 100
+  if (progress <= segmentMin) return 0
+  return ((progress - segmentMin) / 33.33) * 100
+}
+
+export function strengthInfo (progress: any) {
+  if (progress === 100) return { color: 'success', text: 'Password is Strong' }
+  if (progress >= 60) return { color: 'primary', text: 'Password is Medium' }
+  return { color: 'error', text: 'Password is Weak' }
 }

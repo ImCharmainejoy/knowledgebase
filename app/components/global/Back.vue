@@ -1,6 +1,6 @@
 <template>
     <v-app-bar color="transparent" elevation="0">
-        <v-btn variant="text" class="global-text-color" @click="goTo('/')">
+        <v-btn variant="text" class="global-text-color" @click="goTo('index')">
             <v-icon>mdi-chevron-left</v-icon>
             Back
         </v-btn>
