@@ -355,8 +355,35 @@
                 </v-col>
               </v-row>
               <v-card-actions>
+                <v-checkbox
+                  v-model="terms"
+                >
+              <template v-slot:label>
+              <div>
+                By continuing, you agree to our
+                <v-tooltip location="bottom">
+                  <template v-slot:activator="{ props }">
+                    <a
+                      @click="goToTerms"
+                      target="_blank"
+                      class="text-blue"
+                      v-bind="props"
+                    >
+                      Terms and Conditions
+                    </a>
+                  </template>
+                  Opens in new window
+                </v-tooltip>
+              </div>
+            </template>
+            </v-checkbox>
                 <v-spacer />
-                <v-btn large width="100px" :disabled="loading" :loading="loading" @click="submit()"
+                <v-btn
+                  large
+                  width="100px"
+                  :disabled="!terms || loading"
+                  :loading="loading"
+                  @click="submit()"
                   class="mb-2 px-5 global-bg-color text-white">Submit
                 </v-btn>
               </v-card-actions>
@@ -384,6 +411,7 @@ import { findIndex } from 'lodash'
 import { ref, reactive, watch } from 'vue'
 
 const loading = ref(false)
+const terms = ref(false)
 const show = reactive({ value: false })
 const show1 = reactive({ value: false })
 
@@ -486,6 +514,10 @@ function verify(payload) {
   // }).finally(() => {
   //   this.loading = false
   // })
+}
+
+function goToTerms () {
+    goTo('index-termsandconditions')
 }
 
 const isLongEnough = computed(() => form.password.length >= 12)
