@@ -9,7 +9,7 @@
 <script setup>
 import { goTo } from '~/use/useRoutePush'
 const handleLogin = () => {
-  const role = 'client' // Replace with actual role from your auth store
+  const role = 'admin' // Replace with actual role from your auth store
   console.log('role:', role)
 
   if (role === 'admin') {
