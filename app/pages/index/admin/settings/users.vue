@@ -61,7 +61,9 @@
                       show-expand
                       :fixed-header="!smAndDown"
                       :height="!smAndDown ? '550' : ''"
-                      @update:options="loadItems">
+                      @click:row="handleRowClick"
+                      @update:options="loadItems"
+                      class="cursor-pointer-table">
                         <template v-slot:item.role="{ item }">
                             <v-chip
                               :color="item.role === 'Admin' ? 'blue' : item.role === 'Client' ? 'green' : 'grey'"
@@ -78,7 +80,6 @@
                                 class="text-none ma-1"
                                 size="small"
                                 variant="text"
-                                width="105"
                                 border
                                 slim
                                 @click="toggleExpand(internalItem)">
@@ -127,7 +128,7 @@
                                         text-center>Jump To:</span>
                                         <v-text-field
                                         :label="smAndDown ? 'Jump To' : ''"
-                                        persistent-hint="true   "
+                                        :persistent-hint="true"
                                         prefix="Page"
                                         density="comfortable"
                                         :class="!smAndDown ? 'pt-2 ml-12 pl-12' : ''" 
@@ -188,21 +189,6 @@ const headers = [
     { title: 'Allowed Login', key: 'allowed', align: 'center' },
     { title: 'Actions', key: 'data-table-expand', align: 'center',
       actions: [
-        {
-            icon: 'mdi-eye',
-            text: 'View',
-            color: 'medium-emphasis'
-        },
-        {
-            icon: 'mdi-pencil-outline',
-            text: 'Edit',
-            color: 'warning'
-        },
-        {
-            icon: 'mdi-delete',
-            text: 'Delete',
-            color: 'error'
-        },
         {
             icon: 'mdi-chevron-up',
             icon1: 'mdi-chevron-down',
@@ -366,4 +352,17 @@ const FakeAPI = {
       loading.value = false
     })
   }
+
+  const handleRowClick = (event, { item }) => {
+  console.log('Row clicked:', item)
+  // Example: Navigate to a detail page
+  // router.push(`/studio/project/${item.id}`)
+}
 </script>
+<style scoped>
+/* Target the rows specifically */
+.cursor-pointer-table :deep(tbody tr) {
+  cursor: pointer;
+}
+
+</style>

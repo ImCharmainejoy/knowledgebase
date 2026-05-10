@@ -1,7 +1,6 @@
 <template>
     <v-row no-gutters justify="center" align-items="center">
-      <v-col cols="12" sm="7" md="8" lg="9"
-        v-if="!mobile" class="landing-bg">
+      <v-col cols="12" sm="7" md="8" lg="9" class="landing-bg">
         <v-container class="fill-height d-flex align-center justify-center">
           <v-card
             class="mx-auto text-white"
@@ -10,10 +9,12 @@
             color="transparent"
           >
             <v-card-item>
-              <v-card-title class="break-word text-h2 font-weight-black mb-2 global-text-color">
+              <v-card-title class="break-word  font-weight-black mb-2 global-text-color"
+                :class="mobile ? 'text-h4' : 'text-h2'">
                  "Quality first.
               </v-card-title>
-              <v-card-title class="ml-12 break-word text-h2 font-weight-black mb-2 text-white">
+              <v-card-title class="ml-12 break-word font-weight-black mb-2 text-white"
+                :class="mobile ? 'text-h4' : 'text-h2'">
                  Solutions always."
               </v-card-title>
             </v-card-item>
@@ -25,7 +26,8 @@
                   prepend-icon="mdi-rocket-launch-outline"
                   class="mb-2"
                 >
-                  <v-list-item-title class="break-word text-h5 font-weight-medium">
+                  <v-list-item-title class="break-word font-weight-medium"
+                  :class="mobile ? 'text-h6' : 'text-h5'">
                     "Elevating service through superior solutions."
                   </v-list-item-title>
                 </v-list-item>
@@ -34,7 +36,8 @@
                   prepend-icon="mdi-xml"
                   class="mb-2"
                 >
-                  <v-list-item-title class="text-h5 font-weight-medium">
+                  <v-list-item-title class="font-weight-medium"
+                  :class="mobile ? 'text-h6' : 'text-h5'">
                     "Your vision, our expert execution."
                   </v-list-item-title>
                 </v-list-item>
