@@ -9,18 +9,18 @@ export const useEventsStore = defineStore('events', {
     user: {}
   }),
   getters: {
-    // user: (state) => {
-    //   return state.user
-    // },
-    // drawer: (state) => {
-    //   return state.drawer
-    // },
-    // is_active: (state) => {
-    //   return state.is_active
-    // },
-    // active_index: (state) => {
-    //   return state.active_index
-    // },
+    getUser: (state) => {
+      return state.user
+    },
+    getDrawer: (state) => {
+      return state.drawer
+    },
+    getIsActive: (state) => {
+      return state.is_active
+    },
+    getActiveIndex: (state) => {
+      return state.active_index
+    },
   },
   actions: {
     setUser(user: object) {
@@ -35,27 +35,27 @@ export const useEventsStore = defineStore('events', {
     setActiveIndex(active_index: number) {
       this.active_index = active_index
     },
-    POST_API (payload: { api: string, data: object }) {
+    POST_API(payload: { api: string, data: object }) {
       return useApi(`${payload.api}`, {
         method: 'POST',
         body: payload.data
       })
     },
-    PATCH_API (payload: { api: string, data: object }) {
+    PATCH_API(payload: { api: string, data: object }) {
       return useApi(`${payload.api}`, {
         method: 'PATCH',
         body: payload.data
       })
     },
-    GET_API (payload: { api: string, data?: object, query?: object }) {
+    GET_API(payload: { api: string, data?: object, query?: object }) {
       return useApi(`${payload.api}`, {
         method: 'GET',
         query: payload.query,
         body: payload.data
       })
     },
-    DELETE_API (payload: { api: string, data?: object }) {
-      return useApi(`${payload.api}`, { 
+    DELETE_API(payload: { api: string, data?: object }) {
+      return useApi(`${payload.api}`, {
         method: 'DELETE',
         body: payload.data
       })
