@@ -54,10 +54,9 @@ export default defineNuxtConfig({
   },
 
   ssr: false,
-  components: {
-    global: true,
-    dirs: ['~/components']
-  },
+  components: [
+    '~/components'
+  ],
 
   // when enabling ssr option you need to disable inlineStyles and maybe devLogs
   features: {
@@ -66,7 +65,7 @@ export default defineNuxtConfig({
   },
 
   build: {
-    transpile: ['vuetify', 'maska']
+    transpile: ['vuetify', 'maska', 'chart.js', 'vue-chartjs']
   },
 
   vite: {

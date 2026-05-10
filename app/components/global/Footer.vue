@@ -1,26 +1,24 @@
 <template>
-<v-footer absolute>
-  <v-row justify="center" align="center"
+<v-footer absolute class="bottom-0">
+  <v-row justify="center" align-items="center"
     :class="smAndDown ? 'caption' : ''"
     class="text-center"
   >
-    <v-col xs="12">
-      ©  {{ new Date().getFullYear() }}-{{ new Date().getFullYear() + 1 }} — <strong>All Rights Reserved</strong>
+    <v-col cols="12">
+      ©  {{ new Date().getFullYear() }} Infosoft. All Rights Reserved.
     </v-col>
     
-    <li class="caption">Developed by</li>
-    <v-img 
+    <p class="caption">Developed & Powered by </p>
+    <img 
       priority="high"
       @click="newLink('https://infosoftstudio.com/')"
       class="mx-2 pointer"
-      :src="infosoft_logo" style="max-width: 80px; max-height: 100px;" />
-      
-    <li class="caption">Powered by Infosfot</li>
+      src="~/assets/images/infosoft.png"
+      style="max-width: 80px; max-height: 100px;" />
   </v-row>
 </v-footer>
-</template />
+</template >
 <script setup>
-  import { infosoft_logo } from '~/use/useImagePath'
   import { useDisplay } from 'vuetify'
 
   const { smAndDown } = useDisplay()

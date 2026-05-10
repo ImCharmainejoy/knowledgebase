@@ -1,6 +1,14 @@
 <template>
-  <v-navigation-drawer dark app mobile-breakpoint v-model="isDrawer" :style="zindexstyle" :temporary="isTemporary"
-    :apsolute="isTemporary" :permanent="isPermanent" class="global-bg-color">
+  <v-navigation-drawer
+    dark
+    app
+    mobile-breakpoint
+    v-model="isDrawer"
+    :style="zindexstyle"
+    :temporary="isTemporary"
+    :apsolute="isTemporary"
+    :permanent="isPermanent"
+    class="global-bg-color">
     <v-row justify="center" align="center" class="mt-12 pt-12 mx-0 px-0">
       <v-col cols="12" class="text-center">
 
@@ -55,37 +63,6 @@ const { smAndUp, mdAndUp, smAndDown } = useDisplay()
 
 const props = defineProps({
   items: Array
-})
-
-const nav_drawer = ref(false)
-const right = ref(null)
-const mini = ref(false)
-const model = ref(0)
-const isActiveMenu = ref(null)
-const activeMenuIndex = ref(null)
-
-const imgWidth = computed(() => {
-  if (smAndUp.value) {
-    return '40px'
-  } else {
-    return '50px'
-  }
-})
-
-const imgHeight = computed(() => {
-  if (smAndUp.value) {
-    return '40px'
-  } else {
-    return '40px'
-  }
-})
-
-const fontSize = computed(() => {
-  if (smAndUp.value) {
-    return 'text-h7'
-  } else {
-    return 'caption'
-  }
 })
 
 const isToken = computed(() => {

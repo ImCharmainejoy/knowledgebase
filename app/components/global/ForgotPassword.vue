@@ -1,6 +1,6 @@
 <template>
-<v-row justify="center" align="center" class="fill-height">
-  <v-col xs="12" md="8">
+<v-row justify="center" align-items="center" class="fill-height">
+  <v-col cols="12" md="6">
     <v-container fluid class="fill-height">
       <v-card class="px-5 elevation-12 global-card-border pt-2">
         <v-card-title>Forgot your Password?</v-card-title>

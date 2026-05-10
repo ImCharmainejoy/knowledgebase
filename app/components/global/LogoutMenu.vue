@@ -37,7 +37,16 @@
 
         <v-divider></v-divider>
 
-        <v-list density="comfortable">
+        <v-list density="compact" nav>
+          <v-list-item v-if="hasRoleAccess" prepend-icon="mdi-account-switch"
+            append-icon="mdi-account-switch" title="Accounts"
+            class="text-grey-darken-1 font-weight-medium" @click="goToSwitchAccount">
+
+            <template v-slot:append>
+              <v-icon :icon="viewSwitch ? 'mdi-menu-down' : 'mdi-menu-up'"></v-icon>
+            </template>
+          </v-list-item>
+
           <v-list-item v-if="hasRoleAccess" prepend-icon="mdi-lock" title="Change Password"
             class="text-grey-darken-1 font-weight-medium" @click="viewChangePass"></v-list-item>
 
@@ -46,6 +55,41 @@
 
           <v-list-item prepend-icon="mdi-logout-variant" title="Log out" class="text-grey-darken-1 font-weight-medium"
             @click="dialog = true; menu = false"></v-list-item>
+        </v-list>
+
+        <v-divider></v-divider>
+
+        <v-list
+          v-if="viewSwitch"
+          density="compact"
+          nav
+          :value="active">
+          <v-list-subheader>Switch Accounts</v-list-subheader>
+
+          <v-list-item
+            v-for="(item, index) in switchedItems"
+            :key="index"
+            :value="item.title"
+            :class="active.value === index ? 'text-blue-darken-4' : ''"
+            @click="goTo(item.name)"
+            :variant="active.value === index ? 'tonal' : ''"
+          >
+          <template v-slot:prepend>
+            <v-avatar size="40">
+              <v-img
+                alt="Cj"
+                :src="item.image"
+              ></v-img>
+            </v-avatar>
+          </template>
+            <template v-slot:append>
+              <v-icon
+                :color="active.value === index ? 'mdi-check-circle' : ''"
+                :icon="active.value === index ? 'mdi-check-circle' : ''"></v-icon>
+            </template>
+
+          <v-list-item-title>{{ item.title }}</v-list-item-title>
+          </v-list-item>
         </v-list>
       </v-card>
     </v-menu>
@@ -62,11 +106,12 @@
 </template>
 <script setup>
 import { goTo } from '~/use/useRoutePush'
-import { ref } from 'vue'
+import { ref, reactive } from 'vue'
 import { useEventsStore } from '@/store/events'
 import { initialLetter, wordCount, textCapitalize } from '~/use/useTextTransform'
 
 const dialog = ref(false)
+const viewSwitch = ref(false)
 const confirmDialog = ref(false)
 const confirmMessage = ref('')
 const colorStatus = ref('')
@@ -78,6 +123,7 @@ const passLoading = ref(false)
 const snackbar = ref(false)
 const color = ref('')
 const snackMsg = ref('')
+const active = reactive({ value: 0 })
 
 const eventsStore = useEventsStore()
 
@@ -123,10 +169,7 @@ function goToProfile() {
   goTo('/dashboard')
 }
 function logout() {
-  // useNuxtApp().$nextTick(function () {
-  //   Logout()
-  // })
-  goTo('/')
+  goTo('index')
   dialog.value = false
 }
 function validateAllFields(form) {
@@ -149,4 +192,22 @@ const hasRoleAccess = computed(() => {
   const restrictedRoles = [2, 3, 5, 6, 7, 8, 9]
   return !restrictedRoles.includes(roleId.value)
 })
+
+function goToSwitchAccount () {
+  viewSwitch.value = !viewSwitch.value
+}
+
+const switchedItems = [
+    { title: 'Secretary',
+      icon: 'mdi-account-arrow-left',
+      name: 'index-secretary-dashboard',
+      image: 'https://cdn.vuetifyjs.com/images/john.jpg'
+    },
+    {
+      title: 'Admin',
+      icon: 'mdi-account-arrow-left',
+      name: 'index-admin-dashboard',
+      image: 'https://vuetifyjs.b-cdn.net/docs/images/one/snips/avatars/5.jpg'
+    }
+]
 </script>

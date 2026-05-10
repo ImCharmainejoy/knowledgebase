@@ -2,33 +2,148 @@
     <v-container fluid>
         <v-row>
             <v-col cols="12">
-                <h1>Admin Users Settings</h1>
-                <p>Welcome to the admin users settings page!</p>
+                <!-- <globalFilters
+                    :isSearch="true"
+                    :isFilter="true"
+                    hint="Hit enter to search"
+                    placeholder="Search Application No./Evaluator/Request Type"
+                    :isAdd="true"
+                    addTitleIcon="mdi-account-plus"
+                    addTitle="Add Request"
+                    @add="addRequest"
+                    addBtnClass="white--text"
+                    cardTitle="Manage Requests"
+                    :isSwitched="isSwitched"
+                    @open="openFilter()"
+                    @closeFilter="closeFilter()"
+                    :filterItems="headers"
+                    addFilterTitle="Filter"
+                    addFilterIcon="mdi-filter"
+                    :isSearchIcon="true"
+                    searchIcon="mdi-magnify"
+                    searchTitle="Search"
+                    /> -->
+                <v-breadcrumbs :items="breadCrumbsItems">
+                    <template v-slot:item="{ item }">
+                    <v-icon :icon="item.icon" size="small"></v-icon>
+                    <span class="ml-2">{{ item.title }}</span>
+                    </template>
+                </v-breadcrumbs>
             </v-col>
             <v-col cols="12">
-                <v-card flat>
+                <v-card rounded>
                     <v-card-title class="d-flex align-center pe-2">
                         <v-icon icon="mdi-account-group"></v-icon> &nbsp;
                         Users
-
                         <v-spacer></v-spacer>
-
-                        <v-text-field v-model="search" density="compact" label="Search" prepend-inner-icon="mdi-magnify"
-                            variant="solo-filled" flat hide-details single-line></v-text-field>
+                        <v-text-field
+                          v-model="search"
+                          density="compact"
+                          label="Search"
+                          prepend-inner-icon="mdi-magnify"
+                          variant="solo-filled"
+                          flat
+                          hide-details
+                          single-line></v-text-field>
                     </v-card-title>
 
                     <v-divider></v-divider>
-                    <v-data-table v-model:search="search" :filter-keys="['name']" :items="items">
-                        <template v-slot:item.image="{ item }">
-                            <v-card flat class="my-2" rounded>
-                                <v-img :src="item.image" class="border-dotted" color="grey" height="65" width="65"
-                                    image-class="transition-400 hover:scale-90 elevation-2" cover></v-img>
-                            </v-card>
-                        </template>
-
+                    <v-data-table
+                      v-model:items-per-page="itemsPerPage"
+                      :headers="headers"
+                      :items="serverItems"
+                      :items-length="totalItems"
+                      :loading="loading"
+                      v-model:search="search"
+                      :filter-keys="['name']"
+                      :v-model:page.sync="page"
+                      :server-items-length="count"
+                      show-expand
+                      :fixed-header="!smAndDown"
+                      :height="!smAndDown ? '550' : ''"
+                      @click:row="handleRowClick"
+                      @update:options="loadItems"
+                      class="cursor-pointer-table">
                         <template v-slot:item.role="{ item }">
-                            <v-chip :color="item.role === 'Admin' ? 'blue' : item.role === 'Client' ? 'green' : 'grey'"
-                                :text="item.role" class="text-uppercase" size="small" label></v-chip>
+                            <v-chip
+                              :color="item.role === 'Admin' ? 'blue' : item.role === 'Client' ? 'green' : 'grey'"
+                              :text="item.role"
+                              class="text-uppercase"
+                              size="small"
+                              variant="flat"></v-chip>
+                        </template>
+                        <template v-slot:item.data-table-expand="{ internalItem, isExpanded, toggleExpand }">
+                            <v-btn
+                                v-for="(actionItem, actionIndex) in headers[4]?.actions"
+                                :prepend-icon="actionItem.icon1 ? isExpanded(internalItem) ? actionItem.icon : actionItem.icon1 : actionItem.icon"
+                                :color="actionItem.color"
+                                class="text-none ma-1"
+                                size="small"
+                                variant="text"
+                                border
+                                slim
+                                @click="toggleExpand(internalItem)">
+                                
+                              {{ actionItem.text1 ? isExpanded(internalItem) ? actionItem.text : actionItem.text1 : actionItem.text }} 
+                            </v-btn>
+                        </template>
+                        <template v-slot:expanded-row="{ columns, item }">
+                            <tr>
+                                <td :colspan="columns.length" class="py-2">
+                                <v-sheet rounded="lg" border>
+                                    <v-table density="compact">
+                                        <tbody class="bg-surface-light">
+                                            <tr>
+                                              <th v-for="(expandItem, expandindex) in keys(item.details)"
+                                                :class="item.width">{{ expandItem }}</th>
+                                            </tr>
+                                        </tbody>
+                                        <tbody>
+                                            <tr>
+                                              <td v-for="(expandItem, expandindex) in keys(item.details)"
+                                                :class="item.details[`${expandItem}`].align" class="py-2">
+                                                    <v-card flat class="my-2" rounded v-if="includes(item.details[`${expandItem}`], 'image')">
+                                                        <v-img :src="item.details[`${expandItem}`].file" class="border-dotted" color="grey" height="65" width="65"
+                                                            image-class="transition-400 hover:scale-90 elevation-2" cover></v-img>
+                                                    </v-card>
+                                                    <span v-else>{{ item.details[`${expandItem}`] }}</span>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </v-table>
+                                </v-sheet>
+                                </td>
+                            </tr>
+                        </template>
+                        <template #bottom>
+                            <v-col cols="12">
+                            <v-card-actions
+                                v-show="serverItems.length/itemsPerPage > 0">
+                                <v-spacer />
+                                <v-row class="justify-end">
+                                    <v-col :cols="smAndDown ? 12 : 'auto'">
+                                        <span
+                                        v-show="!smAndDown"
+                                        class="text-title-small pt-6 position-absolute" 
+                                        text-center>Jump To:</span>
+                                        <v-text-field
+                                        :label="smAndDown ? 'Jump To' : ''"
+                                        :persistent-hint="true"
+                                        prefix="Page"
+                                        density="comfortable"
+                                        :class="!smAndDown ? 'pt-2 ml-12 pl-12' : ''" 
+                                        variant="outlined"
+                                        hide-details
+                                        v-model="page"/>    
+                                    </v-col>
+                                    <v-col  :cols="smAndDown ? 12 : 'auto'">
+                                    <v-data-table-footer
+                                            :items-per-page-options="[5, 10, 20, 100]"
+                                        ></v-data-table-footer>
+                                    </v-col>
+                                </v-row>
+                            </v-card-actions>
+                            </v-col>
                         </template>
                     </v-data-table>
                 </v-card>
@@ -37,19 +152,217 @@
     </v-container>
 </template>
 <script setup>
-import { ref } from 'vue'
+import { ref, reactive } from 'vue'
+import { keys, includes } from 'lodash'
+import { useDisplay } from 'vuetify'
+const { smAndDown } = useDisplay()
+
 
 const search = ref('')
-const items = [
-    { id: 1, name: "John Doe", role: "Admin", email: "john@example.com", image: 'https://cdn.vuetifyjs.com/images/lists/1.jpg' },
-    { id: 2, name: "Mariah Carey", role: "Client", email: "mariah@example.com", image: 'https://cdn.vuetifyjs.com/images/lists/2.jpg' },
-    { id: 3, name: "Alexander Hamilton Smith", role: "Applicant", email: "alex@example.com", image: 'https://cdn.vuetifyjs.com/images/lists/3.jpg' },
-    { id: 4, name: "Li Na", role: "Client", email: "lina@example.com", image: 'https://cdn.vuetifyjs.com/images/lists/4.jpg' },
-    { id: 5, name: "Christopher Nolan", role: "Admin", email: "chris@example.com", image: 'https://cdn.vuetifyjs.com/images/lists/5.jpg' },
-    { id: 6, name: "Sarah Jessica Parker", role: "Client", email: "sjp@example.com", image: 'https://randomuser.me/api/portraits/men/1.jpg' },
-    { id: 7, name: "Bo", role: "Applicant", email: "bo@example.com", image: 'https://randomuser.me/api/portraits/women/2.jpg' },
-    { id: 8, name: "Victoria Elizabeth Regina", role: "Admin", email: "queen@example.com", image: 'https://randomuser.me/api/portraits/women/1.jpg' },
-    { id: 9, name: "Leonardo Da Vinci", role: "Client", email: "leo@example.com", image: 'https://randomuser.me/api/portraits/women/4.jpg' },
-    { id: 10, name: "X", role: "Applicant", email: "x@example.com", image: 'https://i.pravatar.cc/300?img=12' }
+const count = ref(10)
+const skip = ref(0)
+const take = ref(0)
+const skipItems = ref(null)
+const takeItems = ref(null)
+const prevPage = ref(null)
+const currPage = ref(null)
+const itemsPerPage = ref(10)
+const options = ref({})
+const totalItems = ref(0)
+const loading = ref(false)
+const page = ref(1)
+
+  watch(options, (val, oldValue) => {
+    skipItems = isUndefined(newx.itemsPerPage) ? 0 : newx.itemsPerPage
+    takeItems = oldValue.itemsPerPage
+    prevPage = isUndefined(newx.page) ? 0 : newx.page
+    currPage = oldValue.page
+    skip = this.sortSkipped(this.skipItems, this.currPage, oldValue.itemsPerPage)
+    take = oldValue.itemsPerPage
+    this.getAccounts()
+  }, { deep: true })
+
+const headers = [
+    { title: 'Full Name', key: 'name', align: 'center'},
+    { title: 'Email', key: 'email', align: 'center' },
+    { title: 'Role', key: 'role', align: 'center' },
+    { title: 'Allowed Login', key: 'allowed', align: 'center' },
+    { title: 'Actions', key: 'data-table-expand', align: 'center',
+      actions: [
+        {
+            icon: 'mdi-chevron-up',
+            icon1: 'mdi-chevron-down',
+            text: 'Collapse',
+            text1: 'More info',
+            color: 'info'
+        }
+      ]
+     }, // optional, to keep it as short as possible
+  ]
+  const breadCrumbsItems = [
+    {
+      title: 'Settings',
+      disabled: false,
+      icon: 'mdi-cog'
+    },
+    {
+      title: 'Users',
+      disabled: false,
+      icon: 'mdi-account-group'
+    }
+  ]
+
+
+const users = [
+    { id: 1, allowed: 'Allowed', name: "John Doe", role: "Admin", email: "john@example.com",
+    details: {
+        image: {
+            file: 'https://cdn.vuetifyjs.com/images/lists/1.jpg',
+            type: 'image',
+            align: 'text-center'
+        },
+        created_at: 'April 27, 2026',
+        created_by: 'Admin'
+      }
+    },
+    { id: 2, allowed: 'Allowed', name: "Mariah Carey", role: "Client",
+    details: {
+        image: {
+            file: 'https://cdn.vuetifyjs.com/images/lists/2.jpg',
+            type: 'image',
+            align: 'text-center'
+        },
+        created_at: 'April 27, 2026', created_by: 'Admin',
+      }
+    },
+    { id: 3, allowed: 'Allowed', name: "Alexander Hamilton Smith", role: "Applicant"
+    , email: "alex@example.com",
+    details: {
+        image: {
+            file: 'https://cdn.vuetifyjs.com/images/lists/3.jpg',
+            type: 'image',
+            align: 'text-center'
+        },
+        created_at: 'April 27, 2026', created_by: 'Admin',
+    }
+    },
+    { id: 4, allowed: 'Allowed', name: "Li Na", role: "Client"
+    , email: "lina@example.com",
+    details: {
+        image: {
+            file: 'https://cdn.vuetifyjs.com/images/lists/4.jpg',
+            type: 'image',
+            align: 'text-center'
+        },
+        created_at: 'April 27, 2026', created_by: 'Admin',
+    }
+    },
+    { id: 5, allowed: 'Allowed', name: "Christopher Nolan", role: "Admin"
+    , email: "chris@example.com",
+    details: {
+        image: {
+            file: 'https://cdn.vuetifyjs.com/images/lists/5.jpg',
+            type: 'image',
+            align: 'text-center'
+        }, created_at: 'April 27, 2026', created_by: 'Admin',
+    }
+    },
+    { id: 6, allowed: 'Allowed', name: "Sarah Jessica Parker", role: "Client"
+    , email: "sjp@example.com",
+    details: {
+        image: {
+            file: 'https://randomuser.me/api/portraits/men/1.jpg',
+            type: 'image',
+            align: 'text-center'
+        }, created_at: 'April 27, 2026', created_by: 'Admin',
+    }
+    },
+    { id: 7, allowed: 'Allowed', name: "Bo Ana", role: "Applicant"
+    , email: "bo@example.com",
+    details: {
+        image: {
+            file: 'https://randomuser.me/api/portraits/women/2.jpg',
+            type: 'image',
+            align: 'text-center'
+        }, created_at: 'April 27, 2026', created_by: 'Admin',
+    }
+    },
+    { id: 8, allowed: 'Allowed', name: "Victoria Elizabeth Regina", role: "Admin"
+    , email: "queen@example.com",
+    details: {
+        image: {
+            file: 'https://randomuser.me/api/portraits/women/1.jpg',
+            type: 'image',
+            align: 'text-center'
+        }, created_at: 'April 27, 2026', created_by: 'Admin',
+    }
+    },
+    { id: 9, allowed: 'Allowed', name: "Leonardo Da Vinci", role: "Client"
+    , email: "leo@example.com",
+    details: {
+        image: {
+            file: 'https://randomuser.me/api/portraits/women/4.jpg',
+            type: 'image',
+            align: 'text-center'
+        }, created_at: 'April 27, 2026', created_by: 'Admin',
+    }
+    },
+    { id: 10, allowed: 'Allowed', name: "X", role: "Applicant", email: "x@example.com",
+    details: {
+        image: {
+            file: 'https://i.pravatar.cc/300?img=12',
+            type: 'image',
+            align: 'text-center'
+        }, created_at: 'April 27, 2026', created_by: 'Admin'
+    }
+    }
 ]
+
+const FakeAPI = {
+    async fetch ({ page, itemsPerPage, sortBy }) {
+      return new Promise(resolve => {
+        setTimeout(() => {
+          const start = (page - 1) * itemsPerPage
+          const end = start + itemsPerPage
+          const items = users.slice()
+          if (sortBy.length) {
+            const sortKey = sortBy[0].key
+            const sortOrder = sortBy[0].order
+            items.sort((a, b) => {
+              const aValue = a[sortKey]
+              const bValue = b[sortKey]
+              return sortOrder === 'desc' ? bValue - aValue : aValue - bValue
+            })
+          }
+          const paginated = items.slice(start, end)
+          resolve({ items: paginated, total: items.length })
+        }, 500)
+      })
+    },
+  }
+  const serverItems = ref([])
+  function loadItems ({ page, itemsPerPage, sortBy }) {
+    console.log('page:', page)
+    console.log('itemsPerPage:', itemsPerPage)
+    console.log('sortBy:', sortBy)
+    loading.value = true
+    FakeAPI.fetch({ page, itemsPerPage, sortBy }).then(({ items, total }) => {
+      serverItems.value = items
+      totalItems.value = total
+      loading.value = false
+    })
+  }
+
+  const handleRowClick = (event, { item }) => {
+  console.log('Row clicked:', item)
+  // Example: Navigate to a detail page
+  // router.push(`/studio/project/${item.id}`)
+}
 </script>
+<style scoped>
+/* Target the rows specifically */
+.cursor-pointer-table :deep(tbody tr) {
+  cursor: pointer;
+}
+
+</style>
