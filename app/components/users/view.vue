@@ -2,25 +2,48 @@
     <v-container fluid>
         <v-row>
             <v-col cols="12">
-                <v-breadcrumbs :items="breadCrumbsItems">
-                    <template v-slot:item="{ item }">
-                        <v-icon :icon="item.icon" size="small"></v-icon>
-                        <span class="ml-2">{{ item.title }}</span>
+                <v-breadcrumbs :items="breadCrumbsItems" />
+
+                <globalFilters
+                  cardTitle="Manage Users"
+                  :isSearch="true"
+                  :isFilter="true"
+                  :isAdd="true"
+                  addTitleIcon="mdi-account-plus"
+                  addTitle="Add User"
+                  @add="addRequest"
+                  addBtnClass="text-white" 
+                  :isSwitched="isSwitched"
+                  @open="openFilter()"
+                  @closeFilter="closeFilter()"
+                  :filterItems="headers"
+                  addFilterTitle="Filter"
+                  addFilterIcon="mdi-filter"
+                  :isSearchIcon="true"
+                  searchIcon="mdi-magnify"
+                  searchTitle="Search"
+                  sortTitle="Sort by">
+                    <template #search>
+                        <v-text-field
+                            v-model="search"
+                            variant="outlined"
+                            density="comfortable"
+                            :prepend-inner-icon="mobile ? '' : 'mdi-magnify'"
+                            hint="Hit enter to search"
+                            placeholder="Search full name or email"
+                            clearable
+                            class="my-3 px-2 pt-5 text-black"
+                            @click:clear="clear"
+                            @keyup.enter="EnterSearch" />
                     </template>
-                </v-breadcrumbs>
-                <globalFilters :isSearch="true" :isFilter="true" hint="Hit enter to search"
-                    placeholder="Search full name or email" :isAdd="true" addTitleIcon="mdi-account-plus"
-                    addTitle="Add User" @add="addRequest" addBtnClass="text-white" cardTitle="Manage Users"
-                    :isSwitched="isSwitched" @open="openFilter()" @closeFilter="closeFilter()" :filterItems="headers"
-                    addFilterTitle="Filter" addFilterIcon="mdi-filter" :isSearchIcon="true" searchIcon="mdi-magnify"
-                    searchTitle="Search" variant="outlined" density="comfortable" sortTitle="Sort by" />
+                </globalFilters>
             </v-col>
             <v-col cols="12">
                 <v-card rounded>
                     <v-data-table v-model:items-per-page="itemsPerPage" :headers="headers" :items="serverItems"
                         :items-length="totalItems" :loading="loading" v-model:search="search" :filter-keys="['name']"
                         :v-model:page.sync="page" :server-items-length="count" show-expand :fixed-header="!smAndDown"
-                        :height="!smAndDown ? '550' : ''" @click:row="handleRowClick" @update:options="loadItems"
+                        @click:row="handleRowClick" @update:options="loadItems"
                         class="cursor-pointer-table">
                         <template v-slot:item.role="{ item }">
                             <v-chip :color="item.role === 'Admin' ? 'blue' : item.role === 'Client' ? 'green' : 'grey'"
@@ -96,11 +119,11 @@
     </v-container>
 </template>
 <script setup>
-import { ref, reactive } from 'vue'
+import { ref } from 'vue'
 import { keys, includes } from 'lodash'
 import { useDisplay } from 'vuetify'
-const { smAndDown } = useDisplay()
-
+import goTo from '~/use/useRoutePush'
+const { smAndDown, mobile } = useDisplay()
 
 const search = ref('')
 const count = ref(10)
@@ -142,21 +165,25 @@ const headers = [
                 color: 'info'
             }
         ]
-    }, // optional, to keep it as short as possible
+    },
 ]
 const breadCrumbsItems = [
     {
         title: 'Settings',
         disabled: false,
-        icon: 'mdi-cog'
+        icon: 'mdi-cog',
+        link: true,
+        exact: true,
+        to: { name: 'index-admin-settings-users' }
     },
     {
         title: 'Users',
-        disabled: false,
-        icon: 'mdi-account-group'
+        disabled: true,
+        link: true,
+        exact: true,
+        to: { name: 'index-admin-settings-users' }
     }
 ]
-
 
 const users = [
     {
@@ -328,6 +355,15 @@ function addRequest() {
     console.log('Add Request clicked')
     // Example: Open a dialog or navigate to an add request page
     // router.push('/studio/project/add')
+}
+
+function clear () {
+    search.value = ''
+}
+
+function EnterSearch () {
+    console.log('search.value:', search.value)
+    // do something
 }
 </script>
 <style scoped>

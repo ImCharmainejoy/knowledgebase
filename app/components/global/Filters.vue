@@ -6,15 +6,17 @@
 
       <v-spacer v-if="cardTitle" />
 
-      <v-text-field v-if="isSearch" v-model="keyword" :variant="variant" :density="density"
-        :prepend-inner-icon="mobile ? '' : 'mdi-magnify'" :label="label" :hint="hint" :placeholder="placeholder"
-        :color="color" :bg-color="backgroundColor" clearable class="my-3 px-3 pt-6 text-black" @click:clear="clear"
-        @keyup.enter="EnterSearch" />
+      <slot v-if="isSearch" name="search"></slot>
 
       <v-spacer v-if="!cardTitle" />
 
       <!-- Batch Sign Action -->
-      <v-btn v-if="isBatchSign" :disabled="isBatchSignEnabled" variant="text" size="large" class="text-none mr-1 mb-1"
+      <v-btn
+        v-if="isBatchSign"
+        :disabled="isBatchSignEnabled"
+        variant="text"
+        size="large"
+        class="text-none mr-1 mb-1"
         @click="$emit('batch')">
         <span class="primary-text-color">Batch Sign</span>
         <v-icon end class="primary-text-color">mdi-file-sign</v-icon>
@@ -65,8 +67,7 @@
           </v-col>
 
           <v-col v-if="isSearch" cols="12">
-            <v-text-field v-model="keyword" :variant="variant" :density="density" prepend-inner-icon="mdi-magnify"
-              :label="label" class="mb-3 text-black" clearable @keyup.enter="EnterSearch" />
+            <slot name="search"></slot>
           </v-col>
 
           <!-- Mobile Actions -->
@@ -122,7 +123,6 @@ import { useDisplay } from 'vuetify'
 const { smAndUp, mdAndUp, mobile } = useDisplay()
 import { useFiltersStore } from '~/store/filters'
 import { useEventsStore } from '~/store/events'
-const { filter, SET_FILTER } = useFiltersStore()
 const { setDrawer } = useEventsStore()
 
 const props = defineProps({
@@ -157,7 +157,7 @@ const props = defineProps({
     required: false,
     type: Boolean,
     default: () => {
-      return false
+      return true
     }
   },
   filterItems: {
@@ -310,12 +310,6 @@ const props = defineProps({
   placeholder: String,
   addFilterTitle: String,
   cardTitle: String,
-  variant: {
-    type: String,
-    default: () => {
-      return 'default'
-    }
-  },
   flat: {
     type: Boolean,
     default: () => {
@@ -332,12 +326,6 @@ const props = defineProps({
     type: Boolean,
     default: () => {
       return false
-    }
-  },
-  density: {
-    type: String,
-    default: () => {
-      return 'default'
     }
   },
   cardClass: String,
@@ -374,7 +362,6 @@ const props = defineProps({
 })
 
 const tab = ref(0)
-const keyword = ref(0)
 
 const isDrawer = computed({
   get() {
@@ -412,13 +399,6 @@ const statusWidth = computed(() => {
   if (smAndUp) return '170px'
   return ''
 })
-watch(filter, (val) => {
-  if (val.search) {
-    keyword.value = val.search
-  } else {
-    keyword.value = val.search
-  }
-}, { deep: true })
 
 function getActive(field) {
   if (getFilteredFields(field).length > 0) {
@@ -426,40 +406,6 @@ function getActive(field) {
   } else {
     return ''
   }
-}
-
-function clear() {
-  keyword.value = ''
-  let payload = {
-    search: ''
-  }
-  this.SET_FILTER(payload)
-  this.$emit('clearSearch')
-}
-
-function clearFilter() {
-  clearFilteredData()
-  this.$emit('clear')
-}
-
-function EnterSearch() {
-  let payload = {
-    search: keyword.value
-  }
-  this.SET_FILTER(payload)
-  this.$emit('enterSearch')
-}
-
-function checkInput() {
-  this.isInput = true
-}
-
-function openFilter() {
-  this.$emit('open')
-}
-
-const closeFilter = () => {
-  this.$emit('closeFilter')
 }
 
 const sortname = ref('')
