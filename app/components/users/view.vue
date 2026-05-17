@@ -36,60 +36,68 @@
                             @click:clear="clear"
                             @keyup.enter="EnterSearch" />
                     </template>
+                    <template #toggle_image>
+                        <v-col cols="12">
+                            <FilterToggle
+                                :toggle="toggleVal"
+                                :btnItems="toggleItems"
+                                :title="toggleTitle"
+                            />
+                        </v-col>
+                    </template>
+                    <template #toggle_name>
+                        <v-col cols="12">
+                            <FilterToggle
+                                :toggle="statusVal"
+                                :btnItems="statusItems"
+                                :title="statusTitle"
+                            />
+                        </v-col>
+                    </template>
+                    <template #switch_email>
+                        <v-col cols="12">
+                            <FilterSwitch
+                                :switchValue="switchValue"
+                                :switchItems="roleItems"
+                                :title="statusTitle"
+                            />
+                        </v-col>
+                    </template>
                 </globalFilters>
             </v-col>
             <v-col cols="12">
                 <v-card rounded>
-                    <v-data-table v-model:items-per-page="itemsPerPage" :headers="headers" :items="serverItems"
-                        :items-length="totalItems" :loading="loading" v-model:search="search" :filter-keys="['name']"
-                        :v-model:page.sync="page" :server-items-length="count" show-expand :fixed-header="!smAndDown"
-                        @click:row="handleRowClick" @update:options="loadItems"
-                        class="cursor-pointer-table">
-                        <template v-slot:item.role="{ item }">
-                            <v-chip :color="item.role === 'Admin' ? 'blue' : item.role === 'Client' ? 'green' : 'grey'"
-                                :text="item.role" class="text-uppercase" size="small" variant="flat"></v-chip>
+                    <v-data-table
+                      v-model:items-per-page="itemsPerPage"
+                      :headers="headers" :items="serverItems"
+                      :items-length="totalItems"
+                      :loading="loading"
+                      v-model:search="search"
+                      :filter-keys="['name']"
+                      :v-model:page.sync="page"
+                      :server-items-length="count"
+                      :fixed-header="!smAndDown"
+                      @click:row="handleRowClick"
+                      @update:options="loadItems"
+                      class="cursor-pointer-table">
+                        <template v-slot:item.status="{ item }">
+                            <v-chip :color="item.status === 'Active' ? 'green' : 'red'"
+                                :text="item.status" class="text-uppercase"
+                                size="small"
+                                variant="flat"></v-chip>
                         </template>
-                        <template v-slot:item.data-table-expand="{ internalItem, isExpanded, toggleExpand }">
-                            <v-btn v-for="(actionItem, actionIndex) in headers[4]?.actions"
-                                :prepend-icon="actionItem.icon1 ? isExpanded(internalItem) ? actionItem.icon : actionItem.icon1 : actionItem.icon"
-                                :color="actionItem.color" class="text-none ma-1" size="small" variant="text" border slim
-                                @click="toggleExpand(internalItem)">
-
-                                {{ actionItem.text1 ? isExpanded(internalItem) ? actionItem.text : actionItem.text1 :
-                                    actionItem.text }}
-                            </v-btn>
+                        <template v-slot:item.allowed="{ item }">
+                            <v-chip :color="item.allowed === 'Allowed' ? 'green' : 'red'"
+                                :text="item.allowed" class="text-uppercase"
+                                size="small"
+                                variant="flat"></v-chip>
                         </template>
-                        <template v-slot:expanded-row="{ columns, item }">
-                            <tr>
-                                <td :colspan="columns.length" class="py-2">
-                                    <v-sheet rounded="lg" border>
-                                        <v-table density="compact">
-                                            <tbody class="bg-surface-light">
-                                                <tr>
-                                                    <th v-for="(expandItem, expandindex) in keys(item.details)"
-                                                        :class="item.width">{{ expandItem }}</th>
-                                                </tr>
-                                            </tbody>
-                                            <tbody>
-                                                <tr>
-                                                    <td v-for="(expandItem, expandindex) in keys(item.details)"
-                                                        :class="item.details[`${expandItem}`].align" class="py-2">
-                                                        <v-card flat class="my-2" rounded
-                                                            v-if="includes(item.details[`${expandItem}`], 'image')">
-                                                            <v-img :src="item.details[`${expandItem}`].file"
-                                                                class="border-dotted" color="grey" height="65"
-                                                                width="65"
-                                                                image-class="transition-400 hover:scale-90 elevation-2"
-                                                                cover></v-img>
-                                                        </v-card>
-                                                        <span v-else>{{ item.details[`${expandItem}`] }}</span>
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </v-table>
-                                    </v-sheet>
-                                </td>
-                            </tr>
+                        <template v-slot:item.image="{ item }">
+                            <v-img :src="item.image"
+                                class="border-dotted" color="grey" height="65"
+                                width="65"
+                                image-class="transition-400 hover:scale-90 elevation-2"
+                                cover></v-img>
                         </template>
                         <template #bottom>
                             <v-col cols="12">
@@ -120,7 +128,6 @@
 </template>
 <script setup>
 import { ref } from 'vue'
-import { keys, includes } from 'lodash'
 import { useDisplay } from 'vuetify'
 import goTo from '~/use/useRoutePush'
 const { smAndDown, mobile } = useDisplay()
@@ -138,6 +145,28 @@ const options = ref({})
 const totalItems = ref(0)
 const loading = ref(false)
 const page = ref(1)
+let toggleVal = ref(false)
+let toggleItems = [{
+    value: 'Allowed',
+    name: 'Allowed'
+    },
+    {
+    value: 'Not Allowed',
+    name: 'Not Allowed'
+    }]
+let toggleTitle = 'Allowed Login Option'
+let statusVal = ref(false)
+let statusItems = [{
+    value: 'Active',
+    name: 'Active'
+    },
+    {
+    value: 'Inactive',
+    name: 'Inactive'
+    }]
+let statusTitle = 'Status Option'
+
+let switchValue = ref([])
 
 watch(options, (val, oldValue) => {
     skipItems = isUndefined(newx.itemsPerPage) ? 0 : newx.itemsPerPage
@@ -150,22 +179,65 @@ watch(options, (val, oldValue) => {
 }, { deep: true })
 
 const headers = [
-    { title: 'Full Name', key: 'name', align: 'center' },
-    { title: 'Email', key: 'email', align: 'center' },
-    { title: 'Role', key: 'role', align: 'center' },
-    { title: 'Allowed Login', key: 'allowed', align: 'center' },
     {
-        title: 'Actions', key: 'data-table-expand', align: 'center',
-        actions: [
-            {
-                icon: 'mdi-chevron-up',
-                icon1: 'mdi-chevron-down',
-                text: 'Collapse',
-                text1: 'More info',
-                color: 'info'
-            }
-        ]
+      title: 'Profile Image',
+      key: 'image',
+      align: 'center',
+      icon: 'mdi-toggle-switch',
+      filtername: 'Allowed Login',
+      filtertype: 'toggle'
     },
+    {
+      title: 'Full Name',
+      key: 'name',
+      align: 'center',
+      icon: 'mdi-toggle-switch',
+      filtername: 'Status',
+      filtertype: 'toggle'
+    },
+    {
+      title: 'Email',
+      key: 'email',
+      align: 'center',
+      icon: 'mdi-account-supervisor',
+      filtername: 'Role',
+      filtertype: 'switch'
+    },
+    {
+      title: 'Role',
+      key: 'role',
+      align: 'center',
+      icon: '',
+      filtername: ''
+    },
+    {
+      title: 'Status',
+      key: 'status',
+      align: 'center',
+      icon: '',
+      filtername: ''    
+    },
+    {
+      title: 'Allowed Login',
+      key: 'allowed',
+      align: 'center',
+      icon: '',
+      filtername: ''
+    },
+    {
+      title: 'Created At',
+      key: 'created_at',
+      align: 'center',
+      icon: '',
+      filtername: ''
+    },
+    {
+      title: 'Created By',
+      key: 'created_by',
+      align: 'center',
+      icon: '',
+      filtername: ''
+    }
 ]
 const breadCrumbsItems = [
     {
@@ -187,116 +259,86 @@ const breadCrumbsItems = [
 
 const users = [
     {
-        id: 1, allowed: 'Allowed', name: "John Doe", role: "Admin", email: "john@example.com",
-        details: {
-            image: {
-                file: 'https://cdn.vuetifyjs.com/images/lists/1.jpg',
-                type: 'image',
-                align: 'text-center'
-            },
-            created_at: 'April 27, 2026',
-            created_by: 'Admin'
-        }
+        id: 1,
+        allowed: 'Allowed',
+        name: "John Doe",
+        role: "Admin",
+        status: "Active",
+        email: "john@example.com",
+        image: 'https://cdn.vuetifyjs.com/images/lists/1.jpg',
+        created_at: 'April 27, 2026',
+        created_by: 'Admin'
     },
     {
         id: 2, allowed: 'Allowed', name: "Mariah Carey", role: "Client",
-        details: {
-            image: {
-                file: 'https://cdn.vuetifyjs.com/images/lists/2.jpg',
-                type: 'image',
-                align: 'text-center'
-            },
-            created_at: 'April 27, 2026', created_by: 'Admin',
-        }
+        status: "Inactive",
+        email: "mariah@example.com",
+        image: 'https://cdn.vuetifyjs.com/images/lists/2.jpg',
+        created_at: 'April 27, 2026',
+        created_by: 'Admin'
     },
     {
         id: 3, allowed: 'Allowed', name: "Alexander Hamilton Smith", role: "Applicant"
         , email: "alex@example.com",
-        details: {
-            image: {
-                file: 'https://cdn.vuetifyjs.com/images/lists/3.jpg',
-                type: 'image',
-                align: 'text-center'
-            },
-            created_at: 'April 27, 2026', created_by: 'Admin',
-        }
+        status: "Active",
+        image: 'https://cdn.vuetifyjs.com/images/lists/3.jpg',
+        created_at: 'April 27, 2026',
+        created_by: 'Admin'
     },
     {
         id: 4, allowed: 'Allowed', name: "Li Na", role: "Client"
         , email: "lina@example.com",
-        details: {
-            image: {
-                file: 'https://cdn.vuetifyjs.com/images/lists/4.jpg',
-                type: 'image',
-                align: 'text-center'
-            },
-            created_at: 'April 27, 2026', created_by: 'Admin',
-        }
+        status: "Active",
+        image: 'https://cdn.vuetifyjs.com/images/lists/4.jpg',
+        created_at: 'April 27, 2026',
+        created_by: 'Admin'
     },
     {
         id: 5, allowed: 'Allowed', name: "Christopher Nolan", role: "Admin"
         , email: "chris@example.com",
-        details: {
-            image: {
-                file: 'https://cdn.vuetifyjs.com/images/lists/5.jpg',
-                type: 'image',
-                align: 'text-center'
-            }, created_at: 'April 27, 2026', created_by: 'Admin',
-        }
+        status: "Active",
+        image: 'https://cdn.vuetifyjs.com/images/lists/5.jpg',
+        created_at: 'April 27, 2026',
+        created_by: 'Admin'
     },
     {
         id: 6, allowed: 'Allowed', name: "Sarah Jessica Parker", role: "Client"
         , email: "sjp@example.com",
-        details: {
-            image: {
-                file: 'https://randomuser.me/api/portraits/men/1.jpg',
-                type: 'image',
-                align: 'text-center'
-            }, created_at: 'April 27, 2026', created_by: 'Admin',
-        }
+        status: "Active",
+        image: 'https://randomuser.me/api/portraits/men/1.jpg',
+        created_at: 'April 27, 2026',
+        created_by: 'Admin'
     },
     {
         id: 7, allowed: 'Allowed', name: "Bo Ana", role: "Applicant"
         , email: "bo@example.com",
-        details: {
-            image: {
-                file: 'https://randomuser.me/api/portraits/women/2.jpg',
-                type: 'image',
-                align: 'text-center'
-            }, created_at: 'April 27, 2026', created_by: 'Admin',
-        }
+        status: "Active",
+        image: 'https://randomuser.me/api/portraits/women/2.jpg',
+        created_at: 'April 27, 2026',
+        created_by: 'Admin'
     },
     {
         id: 8, allowed: 'Allowed', name: "Victoria Elizabeth Regina", role: "Admin"
         , email: "queen@example.com",
-        details: {
-            image: {
-                file: 'https://randomuser.me/api/portraits/women/1.jpg',
-                type: 'image',
-                align: 'text-center'
-            }, created_at: 'April 27, 2026', created_by: 'Admin',
-        }
+        status: "Active",
+        image: 'https://randomuser.me/api/portraits/women/1.jpg',
+        created_at: 'April 27, 2026',
+        created_by: 'Admin'
     },
     {
         id: 9, allowed: 'Allowed', name: "Leonardo Da Vinci", role: "Client"
         , email: "leo@example.com",
-        details: {
-            image: {
-                file: 'https://randomuser.me/api/portraits/women/4.jpg',
-                type: 'image',
-                align: 'text-center'
-            }, created_at: 'April 27, 2026', created_by: 'Admin',
-        }
+        status: "Active",
+        image: 'https://randomuser.me/api/portraits/women/4.jpg',
+        created_at: 'April 27, 2026',
+        created_by: 'Admin'
     },
     {
         id: 10, allowed: 'Allowed', name: "X", role: "Applicant", email: "x@example.com",
-        details: {
-            image: {
-                file: 'https://i.pravatar.cc/300?img=12',
-                type: 'image',
-                align: 'text-center'
-            }, created_at: 'April 27, 2026', created_by: 'Admin'
-        }
+        status: "Active",
+        image: 'https://i.pravatar.cc/300?img=12',
+        created_at: 'April 27, 2026',
+        created_by: 'Admin'
     }
 ]
 

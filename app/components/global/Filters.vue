@@ -92,20 +92,24 @@
     <v-expand-transition>
       <div v-if="isSwitched">
         <v-tabs v-model="tab" align-tabs="center" show-arrows class="mb-4">
-          <v-tab v-for="(item, index) in filterItems" :key="index" :value="index" class="text-none">
-            <div class="d-flex flex-column align-center pa-2">
-              <v-avatar color="accent" size="40" class="mb-1">
-                <v-icon color="white">{{ item.icon }}</v-icon>
-              </v-avatar>
-              <span class="text-caption">{{ item.filtername }}</span>
-            </div>
+          <v-tab v-for="(item, index) in filterItems" :key="index"
+            :value="index" class="text-none"
+            v-show="item.filtername !== ''">
+            <v-avatar color="accent" size="40" class="mb-1">
+              <v-icon>{{ item.icon }}</v-icon>
+            </v-avatar>
+              <span class="text-caption text-black">{{ item.filtername }}</span>
           </v-tab>
         </v-tabs>
 
-        <v-window v-model="tab" class="bg-grey-lighten-4 pa-4">
+        <v-window v-model="tab" class="bg-grey-lighten-4 pa-1">
           <v-window-item v-for="(item, index) in filterItems" :key="index">
-            <!-- Insert Dynamic Filter Components Here -->
-            <p class="text-center text-grey">Filter content for {{ item.filtername }}</p>
+            <p v-if="item.filtertype === 'toggle'" class="text-center text-grey">
+              <slot :name="`toggle_${item.key}`" />
+            </p>
+            <p v-if="item.filtertype === 'switch'" class="text-center text-grey">
+              <slot :name="`switch_${item.key}`" />
+            </p>
           </v-window-item>
         </v-window>
       </div>
