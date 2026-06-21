@@ -11,12 +11,7 @@
       <v-spacer v-if="!cardTitle" />
 
       <!-- Batch Sign Action -->
-      <v-btn
-        v-if="isBatchSign"
-        :disabled="isBatchSignEnabled"
-        variant="text"
-        size="large"
-        class="text-none mr-1 mb-1"
+      <v-btn v-if="isBatchSign" :disabled="isBatchSignEnabled" variant="text" size="large" class="text-none mr-1 mb-1"
         @click="$emit('batch')">
         <span class="primary-text-color">Batch Sign</span>
         <v-icon end class="primary-text-color">mdi-file-sign</v-icon>
@@ -92,13 +87,12 @@
     <v-expand-transition>
       <div v-if="isSwitched">
         <v-tabs v-model="tab" align-tabs="center" show-arrows class="mb-4">
-          <v-tab v-for="(item, index) in filterItems" :key="index"
-            :value="index" class="text-none"
+          <v-tab v-for="(item, index) in filterItems" :key="index" :value="index" class="text-none"
             v-show="item.filtername !== ''">
             <v-avatar color="accent" size="40" class="mb-1">
               <v-icon>{{ item.icon }}</v-icon>
             </v-avatar>
-              <span class="text-caption text-black">{{ item.filtername }}</span>
+            <span class="text-caption text-black">{{ item.filtername }}</span>
           </v-tab>
         </v-tabs>
 
