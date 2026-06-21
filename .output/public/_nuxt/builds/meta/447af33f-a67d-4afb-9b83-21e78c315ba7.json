@@ -1,0 +1,1 @@
+{"id":"447af33f-a67d-4afb-9b83-21e78c315ba7","timestamp":1782031831408,"matcher":{"static":{"/client":{"redirect":"/client/dashboard"},"/admin":{"redirect":"/admin/dashboard"}},"wildcard":{},"dynamic":{}},"prerendered":[]}

@@ -1,0 +1,1 @@
+import{d as n,E as o,C as _,G as a,y as c,B as s,F as u}from"#entry";const p="client-default",d=n({__name:"client",setup(m){return(r,l)=>{const t=u,e=a;return c(),o(e,{name:p},{default:_(()=>[s(t)]),_:1})}}});export{d as default};

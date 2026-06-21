@@ -1,0 +1,1 @@
+import{d as e,E as o,y as a,C as _,B as c,F as s,G as m}from"#entry";const u="admin-default",f=e({__name:"admin",setup(p){return(r,d)=>{const t=s,n=m;return a(),o(n,{name:u},{default:_(()=>[c(t)]),_:1})}}});export{f as default};
